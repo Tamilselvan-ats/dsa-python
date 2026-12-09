@@ -1,4 +1,8 @@
 .env
+.env.*.local
+node_modules/
+dist/
+.vercel/
 venv/
 __pycache__/
 *.pyc
