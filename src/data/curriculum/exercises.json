@@ -1,0 +1,1603 @@
+[
+  {
+    "id": "ex-copy-grid",
+    "title": "Independent 2D Grid Copy & Zero Matrix",
+    "difficulty": "Beginner",
+    "chapterId": "ch1",
+    "conceptIds": ["con-aliasing", "con-shallow-deep-copy"],
+    "foundationTopic": "Aliasing, copying, slicing",
+    "isFromSourceMap": false,
+    "statementSourceNote": "Supplementary Python foundation drill based on Chapter 1 Sections 1.4–1.5.",
+    "problemStatement": "Write two functions:\n1. `make_grid(rows, cols, fill=0)` returning an independent `rows x cols` matrix filled with `fill` (so mutating one cell does not mutate other rows).\n2. `copy_grid(grid)` returning an independent 2D copy without importing `copy`.",
+    "inputOutputSpec": "make_grid(2, 3, 0) -> [[0, 0, 0], [0, 0, 0]]; copy_grid([[1, 2], [3, 4]]) -> [[1, 2], [3, 4]] (separate row objects).",
+    "functionName": "copy_grid",
+    "starterCode": "def make_grid(rows, cols, fill=0):\n    # Return a rows x cols matrix without row aliasing\n    pass\n\ndef copy_grid(grid):\n    # Return a 2D copy without importing copy\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "make_grid creates independent rows",
+        "callExpression": "g = make_grid(3, 4, 0); g[0][0] = 9",
+        "expectedDisplay": "g[1][0] == 0 and g[2][0] == 0",
+        "assertionCode": "g = make_grid(3, 4, 0)\ng[0][0] = 9\nassert g == [[9, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]"
+      },
+      {
+        "id": "t2",
+        "description": "copy_grid creates independent copy",
+        "callExpression": "orig = [[1, 2], [3, 4]]; cl = copy_grid(orig); cl[0][1] = 99",
+        "expectedDisplay": "orig[0][1] == 2",
+        "assertionCode": "orig = [[1, 2], [3, 4]]\ncl = copy_grid(orig)\ncl[0][1] = 99\nassert orig == [[1, 2], [3, 4]] and cl == [[1, 99], [3, 4]]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty grid support",
+        "assertionCode": "assert copy_grid([]) == [] and make_grid(0, 3) == []"
+      }
+    ],
+    "hints": [
+      "Think about why `[[fill] * cols] * rows` creates shared references.",
+      "Use a list comprehension for `make_grid` and row slicing `row[:]` for `copy_grid`.",
+      "In `make_grid`, loop `_ in range(rows)` and construct `[fill] * cols` per iteration.",
+      "make_grid: `return [[fill] * cols for _ in range(rows)]`\ncopy_grid: `return [row[:] for row in grid]`"
+    ],
+    "solutionCode": "def make_grid(rows, cols, fill=0):\n    return [[fill] * cols for _ in range(rows)]\n\ndef copy_grid(grid):\n    return [row[:] for row in grid]",
+    "solutionExplanation": "Creating `[fill] * cols` inside a comprehension runs once per row, allocating independent row objects. `[row[:] for row in grid]` shallow-copies each inner row.",
+    "timeComplexity": "O(rows * cols)",
+    "spaceComplexity": "O(rows * cols)",
+    "relatedProblemIds": ["ex-rotate-image", "ex-subsets"]
+  },
+  {
+    "id": "ex-freq-count",
+    "title": "Character Frequency & Most Common",
+    "difficulty": "Beginner",
+    "chapterId": "ch6",
+    "conceptIds": ["con-counter", "con-ord-chr"],
+    "foundationTopic": "Counter",
+    "isFromSourceMap": false,
+    "statementSourceNote": "Supplementary beginner drill reinforcing Chapter 3.3 and Chapter 6.6.",
+    "problemStatement": "Write `most_frequent_char(s)` that takes a non-empty lowercase string `s` and returns the character that appears most often. If there is a tie, return the lexicographically smallest character.",
+    "inputOutputSpec": "most_frequent_char('banana') -> 'a'; most_frequent_char('bbaac') -> 'a'.",
+    "functionName": "most_frequent_char",
+    "starterCode": "from collections import Counter\n\ndef most_frequent_char(s: str) -> str:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "banana -> a",
+        "callExpression": "most_frequent_char('banana')",
+        "expectedDisplay": "'a'",
+        "assertionCode": "assert most_frequent_char('banana') == 'a'"
+      },
+      {
+        "id": "t2",
+        "description": "Tie-breaker prefers smaller char",
+        "callExpression": "most_frequent_char('bbaac')",
+        "expectedDisplay": "'a'",
+        "assertionCode": "assert most_frequent_char('bbaac') == 'a'"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Single char and unique chars",
+        "assertionCode": "assert most_frequent_char('z') == 'z' and most_frequent_char('cba') == 'a'"
+      }
+    ],
+    "hints": [
+      "Count occurrences first, then pick the minimum by `(-count, char)`.",
+      "Use `collections.Counter` and `min(...)` with a tuple key.",
+      "`cnt = Counter(s); return min(cnt, key=lambda ch: (-cnt[ch], ch))`",
+      "def most_frequent_char(s):\n    cnt = Counter(s)\n    return min(cnt, key=lambda c: (-cnt[c], c))"
+    ],
+    "solutionCode": "from collections import Counter\n\ndef most_frequent_char(s: str) -> str:\n    cnt = Counter(s)\n    return min(cnt, key=lambda ch: (-cnt[ch], ch))",
+    "solutionExplanation": "Using `min` with key `(-cnt[ch], ch)` selects the highest frequency first (most negative) and breaks ties by smallest character in O(n) time.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k) where k is distinct characters (<= 26)",
+    "relatedProblemIds": ["ex-valid-anagram", "ex-top-k-frequent"]
+  },
+  {
+    "id": "ex-basic-sorting",
+    "title": "Multi-Key Student Score Sorter",
+    "difficulty": "Beginner",
+    "chapterId": "ch4",
+    "conceptIds": ["con-sorting-keys"],
+    "foundationTopic": "Sorting and keys",
+    "isFromSourceMap": false,
+    "statementSourceNote": "Supplementary beginner drill based on Chapter 4.5 sorting example.",
+    "problemStatement": "Given a list of `(name, score)` tuples, return a new sorted list ordered by `score` descending, and for equal scores by `name` ascending (alphabetical).",
+    "inputOutputSpec": "sort_students([('zed', 90), ('amy', 90), ('bob', 70)]) -> [('amy', 90), ('zed', 90), ('bob', 70)]",
+    "functionName": "sort_students",
+    "starterCode": "def sort_students(students):\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Tie-break scores alphabetically",
+        "callExpression": "sort_students([('zed', 90), ('amy', 90), ('bob', 70)])",
+        "expectedDisplay": "[('amy', 90), ('zed', 90), ('bob', 70)]",
+        "assertionCode": "assert sort_students([('zed', 90), ('amy', 90), ('bob', 70)]) == [('amy', 90), ('zed', 90), ('bob', 70)]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Does not mutate input list",
+        "assertionCode": "orig = [('b', 10), ('a', 20)]\nres = sort_students(orig)\nassert res == [('a', 20), ('b', 10)] and orig == [('b', 10), ('a', 20)]"
+      }
+    ],
+    "hints": [
+      "Return a new list using `sorted(...)` rather than mutating in place.",
+      "Use a tuple key function with negated score: `lambda s: (-s[1], s[0])`.",
+      "Negating numeric score gives descending order while `s[0]` stays ascending.",
+      "return sorted(students, key=lambda s: (-s[1], s[0]))"
+    ],
+    "solutionCode": "def sort_students(students):\n    return sorted(students, key=lambda s: (-s[1], s[0]))",
+    "solutionExplanation": "Timsort compares key tuples lexicographically, so `(-s[1], s[0])` puts higher scores first and breaks ties by ascending name.",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-merge-intervals", "ex-largest-number"]
+  },
+  {
+    "id": "ex-dict-lookup",
+    "title": "Invert Dictionary & Safe Lookup",
+    "difficulty": "Beginner",
+    "chapterId": "ch6",
+    "conceptIds": ["con-dict", "con-unpacking"],
+    "foundationTopic": "dict and set",
+    "isFromSourceMap": false,
+    "statementSourceNote": "Supplementary beginner drill based on Chapter 6.3 and 4.2.",
+    "problemStatement": "Write `group_by_value(d)` that takes a dict `d` mapping `key -> value` and returns a dict mapping each unique `value` to a sorted list of keys that had that value.",
+    "inputOutputSpec": "group_by_value({'a': 1, 'b': 2, 'c': 1}) -> {1: ['a', 'c'], 2: ['b']}",
+    "functionName": "group_by_value",
+    "starterCode": "from collections import defaultdict\n\ndef group_by_value(d: dict) -> dict:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Group keys by value",
+        "callExpression": "group_by_value({'c': 1, 'b': 2, 'a': 1})",
+        "expectedDisplay": "{1: ['a', 'c'], 2: ['b']}",
+        "assertionCode": "assert group_by_value({'c': 1, 'b': 2, 'a': 1}) == {1: ['a', 'c'], 2: ['b']}"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty dict",
+        "assertionCode": "assert group_by_value({}) == {}"
+      }
+    ],
+    "hints": [
+      "Iterate through `d.items()` and group keys by `v`.",
+      "Use `defaultdict(list)` to collect keys for each value.",
+      "Sort each bucket before returning as a plain `dict`.",
+      "groups = defaultdict(list)\nfor k, v in d.items(): groups[v].append(k)\nreturn {v: sorted(ks) for v, ks in groups.items()}"
+    ],
+    "solutionCode": "from collections import defaultdict\n\ndef group_by_value(d: dict) -> dict:\n    groups = defaultdict(list)\n    for k, v in d.items():\n        groups[v].append(k)\n    return {v: sorted(ks) for v, ks in groups.items()}",
+    "solutionExplanation": "`defaultdict(list)` collects keys without `if v not in groups` checks, and a dict comprehension sorts each key list.",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-group-anagrams", "ex-two-sum"]
+  },
+  {
+    "id": "ex-reverse-words",
+    "title": "Reverse Words in a String",
+    "difficulty": "Beginner",
+    "chapterId": "ch3",
+    "conceptIds": ["con-str-methods", "con-str-immutability"],
+    "foundationTopic": "Strings",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Problem title listed in Chapter 11.3 Problem Map & Ch 3 Practice; problem statement authored for this platform.",
+    "problemStatement": "Given an input string `s`, reverse the order of the words. Words are separated by one or more spaces; return a single string with words separated by a single space and no leading or trailing spaces.",
+    "inputOutputSpec": "reverse_words('  the sky   is blue  ') -> 'blue is sky the'",
+    "functionName": "reverse_words",
+    "starterCode": "def reverse_words(s: str) -> str:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Standard sentence with extra spaces",
+        "callExpression": "reverse_words('  the sky   is blue  ')",
+        "expectedDisplay": "'blue is sky the'",
+        "assertionCode": "assert reverse_words('  the sky   is blue  ') == 'blue is sky the'"
+      },
+      {
+        "id": "t2",
+        "description": "Single word",
+        "callExpression": "reverse_words('hello')",
+        "expectedDisplay": "'hello'",
+        "assertionCode": "assert reverse_words('hello') == 'hello'"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Whitespace only",
+        "assertionCode": "assert reverse_words('   ') == ''"
+      }
+    ],
+    "hints": [
+      "Remember how `s.split()` with no arguments differs from `s.split(' ')`.",
+      "`s.split()` collapses runs of whitespace and strips outer spaces automatically.",
+      "Reverse the word list (`[::-1]`) and join with `' '`.",
+      "return ' '.join(s.split()[::-1])"
+    ],
+    "solutionCode": "def reverse_words(s: str) -> str:\n    return \" \".join(s.split()[::-1])",
+    "solutionExplanation": "`s.split()` splits on arbitrary whitespace runs and drops empty strings, then `[::-1]` reverses the list and `' '.join(...)` builds the output in O(n) total time.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-valid-palindrome", "ex-valid-anagram"]
+  },
+  {
+    "id": "ex-two-sum",
+    "title": "Two Sum",
+    "difficulty": "Intermediate",
+    "chapterId": "ch6",
+    "conceptIds": ["con-dict"],
+    "foundationTopic": "dict and set",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & idiom from Chapter 6.3 and Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "Given an array of integers `nums` and an integer `target`, return indices `[i, j]` of the two numbers such that they add up to `target` (`i < j`). Assume each input has exactly one solution and you may not use the same element twice.",
+    "inputOutputSpec": "two_sum([2, 7, 11, 15], 9) -> [0, 1]",
+    "functionName": "two_sum",
+    "starterCode": "def two_sum(nums: list[int], target: int) -> list[int]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Basic example",
+        "callExpression": "two_sum([2, 7, 11, 15], 9)",
+        "expectedDisplay": "[0, 1]",
+        "assertionCode": "assert two_sum([2, 7, 11, 15], 9) == [0, 1]"
+      },
+      {
+        "id": "t2",
+        "description": "Duplicates summing to target",
+        "callExpression": "two_sum([3, 3], 6)",
+        "expectedDisplay": "[0, 1]",
+        "assertionCode": "assert two_sum([3, 3], 6) == [0, 1]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Negative numbers",
+        "assertionCode": "assert two_sum([-3, 4, 3, 90], 0) == [0, 2]"
+      }
+    ],
+    "hints": [
+      "As you scan `nums`, what number would pair with the current element `x`?",
+      "Store previously seen values and their indices in a `dict` (`seen[x] = i`).",
+      "Check `if target - x in seen:` BEFORE inserting `seen[x] = i` so you never reuse the same index.",
+      "seen = {}\nfor i, x in enumerate(nums):\n    if target - x in seen:\n        return [seen[target - x], i]\n    seen[x] = i"
+    ],
+    "solutionCode": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i\n    return []",
+    "solutionExplanation": "Single pass hash-map complement lookup achieves O(1) average lookup per element instead of O(n²) nested loops.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-group-anagrams", "ex-longest-consecutive"]
+  },
+  {
+    "id": "ex-valid-anagram",
+    "title": "Valid Anagram",
+    "difficulty": "Intermediate",
+    "chapterId": "ch3",
+    "conceptIds": ["con-ord-chr", "con-counter"],
+    "foundationTopic": "Strings",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & solution idiom from Chapter 3.3 and Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "Given two strings `s` and `t` consisting of lowercase English letters, return `True` if `t` is an anagram of `s`, and `False` otherwise.",
+    "inputOutputSpec": "is_anagram('listen', 'silent') -> True; is_anagram('rat', 'car') -> False",
+    "functionName": "is_anagram",
+    "starterCode": "def is_anagram(s: str, t: str) -> bool:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "listen / silent",
+        "callExpression": "is_anagram('listen', 'silent')",
+        "expectedDisplay": "True",
+        "assertionCode": "assert is_anagram('listen', 'silent') is True"
+      },
+      {
+        "id": "t2",
+        "description": "rat / car",
+        "callExpression": "is_anagram('rat', 'car')",
+        "expectedDisplay": "False",
+        "assertionCode": "assert is_anagram('rat', 'car') is False"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Different lengths and empty strings",
+        "assertionCode": "assert is_anagram('a', 'ab') is False and is_anagram('', '') is True"
+      }
+    ],
+    "hints": [
+      "First check if `len(s) != len(t)`.",
+      "Use either a 26-slot array via `ord(c) - ord('a')` or `collections.Counter`.",
+      "Increment for `s` and decrement for `t` in one `zip(s, t)` pass, then verify all slots are zero.",
+      "if len(s) != len(t): return False\nfreq = [0]*26\nfor a, b in zip(s, t):\n    freq[ord(a)-97] += 1\n    freq[ord(b)-97] -= 1\nreturn not any(freq)"
+    ],
+    "solutionCode": "def is_anagram(s: str, t: str) -> bool:\n    if len(s) != len(t):\n        return False\n    freq = [0] * 26\n    for a, b in zip(s, t):\n        freq[ord(a) - ord(\"a\")] += 1\n        freq[ord(b) - ord(\"a\")] -= 1\n    return not any(freq)",
+    "solutionExplanation": "Using a fixed 26-element array takes O(n) time and O(1) extra space (bounded alphabet size).",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-group-anagrams", "ex-freq-count"]
+  },
+  {
+    "id": "ex-valid-palindrome",
+    "title": "Valid Palindrome (O(1) Extra Space)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch3",
+    "conceptIds": ["con-two-pointers-str"],
+    "foundationTopic": "Strings",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & solution idiom from Chapter 3.4 and Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "Return `True` if string `s` is a palindrome after converting all uppercase letters to lowercase and removing all non-alphanumeric characters, or `False` otherwise.",
+    "inputOutputSpec": "is_palindrome('A man, a plan, a canal: Panama') -> True; is_palindrome('race a car') -> False",
+    "functionName": "is_palindrome",
+    "starterCode": "def is_palindrome(s: str) -> bool:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Panama palindrome",
+        "callExpression": "is_palindrome('A man, a plan, a canal: Panama')",
+        "expectedDisplay": "True",
+        "assertionCode": "assert is_palindrome('A man, a plan, a canal: Panama') is True"
+      },
+      {
+        "id": "t2",
+        "description": "race a car",
+        "callExpression": "is_palindrome('race a car')",
+        "expectedDisplay": "False",
+        "assertionCode": "assert is_palindrome('race a car') is False"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty or punctuation-only strings",
+        "assertionCode": "assert is_palindrome(' ') is True and is_palindrome('.,!') is True and is_palindrome('0P') is False"
+      }
+    ],
+    "hints": [
+      "Can you compare from both ends inward without allocating a filtered copy?",
+      "Use two pointers `l = 0, r = len(s) - 1`.",
+      "Inside `while l < r:`, advance `l` while `not s[l].isalnum()` and decrement `r` while `not s[r].isalnum()`, guarding `l < r`.",
+      "l, r = 0, len(s) - 1\nwhile l < r:\n    while l < r and not s[l].isalnum(): l += 1\n    while l < r and not s[r].isalnum(): r -= 1\n    if s[l].lower() != s[r].lower(): return False\n    l, r = l + 1, r - 1\nreturn True"
+    ],
+    "solutionCode": "def is_palindrome(s: str) -> bool:\n    l, r = 0, len(s) - 1\n    while l < r:\n        while l < r and not s[l].isalnum():\n            l += 1\n        while l < r and not s[r].isalnum():\n            r -= 1\n        if s[l].lower() != s[r].lower():\n            return False\n        l, r = l + 1, r - 1\n    return True",
+    "solutionExplanation": "Two inward pointers skip non-alphanumeric characters on the fly, achieving O(n) time and O(1) extra space.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-reverse-words", "ex-longest-substring"]
+  },
+  {
+    "id": "ex-group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Intermediate",
+    "chapterId": "ch6",
+    "conceptIds": ["con-defaultdict", "con-hashability"],
+    "foundationTopic": "dict and set",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & solution idiom from Chapter 6.5 and Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "Given an array of strings `strs`, group the anagrams together. Return a list of groups (order of groups and words inside groups does not matter).",
+    "inputOutputSpec": "group_anagrams(['eat','tea','tan','ate','nat','bat']) -> [['eat','tea','ate'],['tan','nat'],['bat']]",
+    "functionName": "group_anagrams",
+    "starterCode": "from collections import defaultdict\n\ndef group_anagrams(strs: list[str]) -> list[list[str]]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Standard anagram grouping",
+        "callExpression": "group_anagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat'])",
+        "expectedDisplay": "[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]",
+        "assertionCode": "res = group_anagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat'])\nassert sorted(sorted(g) for g in res) == [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty string and single word",
+        "assertionCode": "assert group_anagrams(['']) == [['']] and group_anagrams([]) == []"
+      }
+    ],
+    "hints": [
+      "What canonical representation is identical for all anagrams and hashable as a dict key?",
+      "Use `defaultdict(list)` keyed by `''.join(sorted(w))` (or a 26-count tuple).",
+      "For each word `w`, append `w` to `groups[''.join(sorted(w))]`.",
+      "groups = defaultdict(list)\nfor w in strs:\n    groups[''.join(sorted(w))].append(w)\nreturn list(groups.values())"
+    ],
+    "solutionCode": "from collections import defaultdict\n\ndef group_anagrams(strs: list[str]) -> list[list[str]]:\n    groups = defaultdict(list)\n    for w in strs:\n        groups[\"\".join(sorted(w))].append(w)\n    return list(groups.values())",
+    "solutionExplanation": "Sorting each word's letters gives a hashable canonical string key; `defaultdict(list)` groups words in O(n * k log k) time (or O(n * k) with a 26-element count tuple).",
+    "timeComplexity": "O(n * k log k)",
+    "spaceComplexity": "O(n * k)",
+    "relatedProblemIds": ["ex-valid-anagram", "ex-two-sum"]
+  },
+  {
+    "id": "ex-reverse-integer",
+    "title": "Reverse Integer (32-bit Bounds)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch2",
+    "conceptIds": ["con-int-precision", "con-digits", "con-floor-mod"],
+    "foundationTopic": "Integers and bits",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & 32-bit overflow angle from Chapter 2.1 and Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "Given a signed 32-bit integer `x`, return `x` with its digits reversed. If reversing `x` causes the value to go outside the signed 32-bit integer range `[-2**31, 2**31 - 1]`, return `0`.",
+    "inputOutputSpec": "reverse_integer(123) -> 321; reverse_integer(-120) -> -21; reverse_integer(1534236469) -> 0",
+    "functionName": "reverse_integer",
+    "starterCode": "def reverse_integer(x: int) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Positive and negative numbers",
+        "callExpression": "reverse_integer(123), reverse_integer(-120)",
+        "expectedDisplay": "(321, -21)",
+        "assertionCode": "assert reverse_integer(123) == 321 and reverse_integer(-120) == -21"
+      },
+      {
+        "id": "t2",
+        "description": "32-bit overflow returns 0",
+        "callExpression": "reverse_integer(1534236469)",
+        "expectedDisplay": "0",
+        "assertionCode": "assert reverse_integer(1534236469) == 0"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Negative overflow and zero",
+        "assertionCode": "assert reverse_integer(-2147483648) == 0 and reverse_integer(0) == 0"
+      }
+    ],
+    "hints": [
+      "Remember Python integers do not overflow automatically—you must check `[-2**31, 2**31 - 1]` yourself.",
+      "Extract the sign separately (`sign = -1 if x < 0 else 1`), reverse `abs(x)` using `divmod(n, 10)`.",
+      "Multiply by `sign` and return `0` if outside `[-2**31, 2**31 - 1]`.",
+      "sign = -1 if x < 0 else 1\nn, rev = abs(x), 0\nwhile n:\n    n, d = divmod(n, 10)\n    rev = rev * 10 + d\nrev *= sign\nreturn rev if -2**31 <= rev <= 2**31 - 1 else 0"
+    ],
+    "solutionCode": "def reverse_integer(x: int) -> int:\n    sign = -1 if x < 0 else 1\n    n, rev = abs(x), 0\n    while n:\n        n, d = divmod(n, 10)\n        rev = rev * 10 + d\n    rev *= sign\n    return rev if -(2**31) <= rev <= 2**31 - 1 else 0",
+    "solutionExplanation": "Taking `abs(x)` avoids Python's negative modulo pitfalls; `divmod(n, 10)` builds the reversed integer without string conversion, followed by explicit 32-bit bounds checking.",
+    "timeComplexity": "O(log10 |x|)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-single-number", "ex-counting-bits"]
+  },
+  {
+    "id": "ex-single-number",
+    "title": "Single Number (XOR Trick)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch2",
+    "conceptIds": ["con-bit-tricks"],
+    "foundationTopic": "Integers and bits",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & XOR implementation from Chapter 2.4 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Given a non-empty array of integers `nums` where every element appears twice except for one, find that single one in linear time and O(1) extra space.",
+    "inputOutputSpec": "single_number([4, 1, 2, 1, 2]) -> 4",
+    "functionName": "single_number",
+    "starterCode": "def single_number(nums: list[int]) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Sample array",
+        "callExpression": "single_number([4, 1, 2, 1, 2])",
+        "expectedDisplay": "4",
+        "assertionCode": "assert single_number([4, 1, 2, 1, 2]) == 4"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Negatives and single element",
+        "assertionCode": "assert single_number([-1, 5, -1]) == 5 and single_number([7]) == 7"
+      }
+    ],
+    "hints": [
+      "What are `x ^ x` and `x ^ 0`?",
+      "XOR is commutative and associative: duplicate pairs cancel to 0.",
+      "Initialize `ans = 0` and XOR every number into `ans`.",
+      "ans = 0\nfor n in nums:\n    ans ^= n\nreturn ans"
+    ],
+    "solutionCode": "def single_number(nums: list[int]) -> int:\n    ans = 0\n    for n in nums:\n        ans ^= n\n    return ans",
+    "solutionExplanation": "Because `a ^ a == 0` and `a ^ 0 == a`, XORing all numbers cancels every pair in O(n) time and O(1) space.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-counting-bits", "ex-reverse-integer"]
+  },
+  {
+    "id": "ex-merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Intermediate",
+    "chapterId": "ch4",
+    "conceptIds": ["con-sorting-keys"],
+    "foundationTopic": "Sorting and keys",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & sweep pattern from Chapter 4.5 and Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "Given an array of intervals where `intervals[i] = [start_i, end_i]`, merge all overlapping intervals and return an array of the non-overlapping intervals sorted by start.",
+    "inputOutputSpec": "merge_intervals([[1,3],[2,6],[8,10],[15,18]]) -> [[1,6],[8,10],[15,18]]",
+    "functionName": "merge_intervals",
+    "starterCode": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Standard overlapping intervals",
+        "callExpression": "merge_intervals([[1,3],[2,6],[8,10],[15,18]])",
+        "expectedDisplay": "[[1, 6], [8, 10], [15, 18]]",
+        "assertionCode": "assert merge_intervals([[1,3],[2,6],[8,10],[15,18]]) == [[1,6],[8,10],[15,18]]"
+      },
+      {
+        "id": "t2",
+        "description": "Touching boundaries [1,4] and [4,5]",
+        "callExpression": "merge_intervals([[1,4],[4,5]])",
+        "expectedDisplay": "[[1, 5]]",
+        "assertionCode": "assert merge_intervals([[1,4],[4,5]]) == [[1,5]]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Unsorted and contained intervals",
+        "assertionCode": "assert merge_intervals([[5,8],[1,10],[2,3]]) == [[1,10]]"
+      }
+    ],
+    "hints": [
+      "Sort the intervals by start coordinate first.",
+      "Avoid mutating the caller's list or sublists directly: `sorted(intervals, key=lambda iv: iv[0])` and copy `[s, e]`.",
+      "Compare each interval's `s` against `merged[-1][1]`: if `s <= merged[-1][1]`, extend `merged[-1][1] = max(merged[-1][1], e)`.",
+      "merged = []\nfor s, e in sorted(intervals, key=lambda iv: iv[0]):\n    if not merged or s > merged[-1][1]:\n        merged.append([s, e])\n    else:\n        merged[-1][1] = max(merged[-1][1], e)\nreturn merged"
+    ],
+    "solutionCode": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    merged = []\n    for s, e in sorted(intervals, key=lambda iv: iv[0]):\n        if not merged or s > merged[-1][1]:\n            merged.append([s, e])\n        else:\n            merged[-1][1] = max(merged[-1][1], e)\n    return merged",
+    "solutionExplanation": "Sorting by start ensures overlapping intervals are adjacent in a single O(n) sweep.",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-basic-sorting", "ex-largest-number"]
+  },
+  {
+    "id": "ex-longest-substring",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Intermediate",
+    "chapterId": "ch3",
+    "conceptIds": ["con-dict", "con-two-pointers-str"],
+    "foundationTopic": "Strings",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title from Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "Given a string `s`, find the length of the longest substring without repeating characters.",
+    "inputOutputSpec": "length_of_longest_substring('abcabcbb') -> 3; length_of_longest_substring('bbbbb') -> 1",
+    "functionName": "length_of_longest_substring",
+    "starterCode": "def length_of_longest_substring(s: str) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "abcabcbb -> 3",
+        "callExpression": "length_of_longest_substring('abcabcbb')",
+        "expectedDisplay": "3",
+        "assertionCode": "assert length_of_longest_substring('abcabcbb') == 3"
+      },
+      {
+        "id": "t2",
+        "description": "pwwkew -> 3",
+        "callExpression": "length_of_longest_substring('pwwkew')",
+        "expectedDisplay": "3",
+        "assertionCode": "assert length_of_longest_substring('pwwkew') == 3"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty string and abba backward-jump check",
+        "assertionCode": "assert length_of_longest_substring('') == 0 and length_of_longest_substring('abba') == 2"
+      }
+    ],
+    "hints": [
+      "Maintain a sliding window `[left, right]` with no duplicate characters.",
+      "Store each character's last seen index in a `dict`: `last[ch] = right`.",
+      "When `ch` was seen at `last[ch] >= left`, jump `left = last[ch] + 1` (never move `left` backwards!).",
+      "last, left, best = {}, 0, 0\nfor right, ch in enumerate(s):\n    if ch in last and last[ch] >= left:\n        left = last[ch] + 1\n    last[ch] = right\n    best = max(best, right - left + 1)\nreturn best"
+    ],
+    "solutionCode": "def length_of_longest_substring(s: str) -> int:\n    last = {}\n    left = best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best",
+    "solutionExplanation": "Tracking the last index of each character advances `left` directly past duplicates in O(1) per character.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(min(n, alphabet))",
+    "relatedProblemIds": ["ex-valid-palindrome", "ex-sliding-window-max"]
+  },
+  {
+    "id": "ex-binary-search",
+    "title": "Binary Search (Exact & Lower Bound)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch6",
+    "conceptIds": ["con-bisect"],
+    "foundationTopic": "bisect and binary search",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & template from Chapter 6.9 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Given a sorted ascending list of integers `nums` and an integer `target`, return its index if found, otherwise `-1`. Write the O(log n) binary search loop by hand.",
+    "inputOutputSpec": "binary_search([-1, 0, 3, 5, 9, 12], 9) -> 4; binary_search([-1, 0, 3, 5, 9, 12], 2) -> -1",
+    "functionName": "binary_search",
+    "starterCode": "def binary_search(nums: list[int], target: int) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Target present",
+        "callExpression": "binary_search([-1, 0, 3, 5, 9, 12], 9)",
+        "expectedDisplay": "4",
+        "assertionCode": "assert binary_search([-1, 0, 3, 5, 9, 12], 9) == 4"
+      },
+      {
+        "id": "t2",
+        "description": "Target absent",
+        "callExpression": "binary_search([-1, 0, 3, 5, 9, 12], 2)",
+        "expectedDisplay": "-1",
+        "assertionCode": "assert binary_search([-1, 0, 3, 5, 9, 12], 2) == -1"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty and single-element arrays",
+        "assertionCode": "assert binary_search([], 5) == -1 and binary_search([5], 5) == 0"
+      }
+    ],
+    "hints": [
+      "Use inclusive bounds `lo, hi = 0, len(nums) - 1`.",
+      "Loop `while lo <= hi:` and compute `mid = lo + (hi - lo) // 2`.",
+      "Shift `lo = mid + 1` or `hi = mid - 1` when `nums[mid] != target`.",
+      "lo, hi = 0, len(nums) - 1\nwhile lo <= hi:\n    mid = lo + (hi - lo) // 2\n    if nums[mid] == target: return mid\n    if nums[mid] < target: lo = mid + 1\n    else: hi = mid - 1\nreturn -1"
+    ],
+    "solutionCode": "def binary_search(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+    "solutionExplanation": "Maintains the invariant that any matching index lies inside `[lo, hi]`, halving the search space each iteration.",
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-koko-bananas"]
+  },
+  {
+    "id": "ex-climbing-stairs",
+    "title": "Climbing Stairs (Memoized & Bottom-Up)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch5",
+    "conceptIds": ["con-memoization"],
+    "foundationTopic": "Recursion and memoization",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title from Chapter 5.4 Practice and Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "You are climbing a staircase of `n` steps (`n >= 1`). Each time you can either climb 1 or 2 steps. Return how many distinct ways you can climb to the top.",
+    "inputOutputSpec": "climb_stairs(2) -> 2; climb_stairs(5) -> 8",
+    "functionName": "climb_stairs",
+    "starterCode": "def climb_stairs(n: int) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "n=2 and n=5",
+        "callExpression": "climb_stairs(2), climb_stairs(5)",
+        "expectedDisplay": "(2, 8)",
+        "assertionCode": "assert climb_stairs(2) == 2 and climb_stairs(5) == 8"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Large n without recursion limit crash",
+        "assertionCode": "assert climb_stairs(1) == 1 and climb_stairs(35) == 14930352"
+      }
+    ],
+    "hints": [
+      "Ways to reach step `n` equals `ways(n - 1) + ways(n - 2)`.",
+      "Either memoize with a local `@cache` helper or compute bottom-up with two variables.",
+      "Bottom-up avoids Python's 1000-frame recursion limit and uses O(1) space.",
+      "a, b = 1, 1\nfor _ in range(n - 1):\n    a, b = b, a + b\nreturn b"
+    ],
+    "solutionCode": "def climb_stairs(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return b",
+    "solutionExplanation": "Tuple unpacking updates `(a, b)` simultaneously in O(n) time and O(1) extra space.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-house-robber", "ex-combination-sum"]
+  },
+  {
+    "id": "ex-number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Advanced",
+    "chapterId": "ch6",
+    "conceptIds": ["con-bfs-deque", "con-grid-idioms"],
+    "foundationTopic": "deque and BFS",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title from Chapter 11.3 Problem Map using Chapter 4.8 grid + Chapter 6.7 BFS idioms.",
+    "problemStatement": "Given an `m x n` 2D grid of `'1'`s (land) and `'0'`s (water), return the number of islands. An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically.",
+    "inputOutputSpec": "num_islands([['1','1','0'],['1','1','0'],['0','0','1']]) -> 2",
+    "functionName": "num_islands",
+    "starterCode": "from collections import deque\n\ndef num_islands(grid: list[list[str]]) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Two islands",
+        "callExpression": "num_islands([['1','1','0'],['1','1','0'],['0','0','1']])",
+        "expectedDisplay": "2",
+        "assertionCode": "assert num_islands([['1','1','0'],['1','1','0'],['0','0','1']]) == 2"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty or all-water grid",
+        "assertionCode": "assert num_islands([]) == 0 and num_islands([['0','0']]) == 0"
+      }
+    ],
+    "hints": [
+      "Remember the Chapter 4.8 check: handle an empty grid before calling `len(grid[0])`.",
+      "When you hit an unvisited `'1'`, increment `islands` and flood-fill its component with `deque` BFS.",
+      "Mark cells visited WHEN PUSHING to `deque` (`seen.add((nr, nc))`) so cells aren't queued twice.",
+      "Use `DIRS4 = [(1,0),(-1,0),(0,1),(0,-1)]` and `0 <= nr < rows and 0 <= nc < cols`."
+    ],
+    "solutionCode": "from collections import deque\n\ndef num_islands(grid: list[list[str]]) -> int:\n    if not grid or not grid[0]:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n    islands = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == \"1\" and (r, c) not in seen:\n                islands += 1\n                seen.add((r, c))\n                q = deque([(r, c)])\n                while q:\n                    cr, cc = q.popleft()\n                    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nr, nc = cr + dr, cc + dc\n                        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == \"1\" and (nr, nc) not in seen:\n                            seen.add((nr, nc))\n                            q.append((nr, nc))\n    return islands",
+    "solutionExplanation": "Iterative `deque` BFS avoids recursion depth errors on large grids (e.g. 300x300 snakes) and tracks visited coordinates as `(r, c)` tuples.",
+    "timeComplexity": "O(rows * cols)",
+    "spaceComplexity": "O(rows * cols)",
+    "relatedProblemIds": ["ex-rotting-oranges", "ex-union-find"]
+  },
+  {
+    "id": "ex-rotting-oranges",
+    "title": "Rotting Oranges (Multi-Source BFS)",
+    "difficulty": "Advanced",
+    "chapterId": "ch6",
+    "conceptIds": ["con-bfs-deque", "con-grid-idioms"],
+    "foundationTopic": "deque and BFS",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title from Chapter 11.3 Problem Map; problem statement authored for this platform.",
+    "problemStatement": "In a grid where `0` is empty, `1` is a fresh orange, and `2` is a rotten orange, every minute any fresh orange 4-directionally adjacent to a rotten orange becomes rotten. Return the minimum number of minutes until no fresh oranges remain, or `-1` if impossible.",
+    "inputOutputSpec": "oranges_rotting([[2,1,1],[1,1,0],[0,1,1]]) -> 4; oranges_rotting([[2,1,1],[0,1,1],[1,0,1]]) -> -1",
+    "functionName": "oranges_rotting",
+    "starterCode": "from collections import deque\n\ndef oranges_rotting(grid: list[list[int]]) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "4 minutes to rot all",
+        "callExpression": "oranges_rotting([[2,1,1],[1,1,0],[0,1,1]])",
+        "expectedDisplay": "4",
+        "assertionCode": "assert oranges_rotting([[2,1,1],[1,1,0],[0,1,1]]) == 4"
+      },
+      {
+        "id": "t2",
+        "description": "Unreachable fresh orange",
+        "callExpression": "oranges_rotting([[2,1,1],[0,1,1],[1,0,1]])",
+        "expectedDisplay": "-1",
+        "assertionCode": "assert oranges_rotting([[2,1,1],[0,1,1],[1,0,1]]) == -1"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "No fresh oranges initially returns 0",
+        "assertionCode": "assert oranges_rotting([[0, 2]]) == 0"
+      }
+    ],
+    "hints": [
+      "Start BFS from ALL initially rotten oranges simultaneously (multi-source BFS).",
+      "Count `fresh` oranges up front; copy or track visited cells so you don't mutate caller state unexpectedly.",
+      "Push `(r, c, minutes)` into a `deque` and decrement `fresh` when infecting a fresh neighbor.",
+      "If `fresh == 0` at start, return `0`; after BFS, return `max_minutes if fresh == 0 else -1`."
+    ],
+    "solutionCode": "from collections import deque\n\ndef oranges_rotting(grid: list[list[int]]) -> int:\n    rows, cols = len(grid), len(grid[0])\n    q = deque()\n    seen = set()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 2:\n                q.append((r, c, 0))\n                seen.add((r, c))\n            elif grid[r][c] == 1:\n                fresh += 1\n    minutes = 0\n    while q:\n        r, c, d = q.popleft()\n        minutes = max(minutes, d)\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1 and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                fresh -= 1\n                q.append((nr, nc, d + 1))\n    return minutes if fresh == 0 else -1",
+    "solutionExplanation": "Multi-source BFS processes level by level in a single `deque`, ensuring every fresh orange receives its shortest infection distance.",
+    "timeComplexity": "O(rows * cols)",
+    "spaceComplexity": "O(rows * cols)",
+    "relatedProblemIds": ["ex-number-of-islands", "ex-sliding-window-max"]
+  },
+  {
+    "id": "ex-top-k-frequent",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Advanced",
+    "chapterId": "ch6",
+    "conceptIds": ["con-counter", "con-heapq"],
+    "foundationTopic": "Counter",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title & idiom from Chapter 6.6 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Given an integer array `nums` and an integer `k`, return the `k` most frequent elements (in any order).",
+    "inputOutputSpec": "top_k_frequent([1,1,1,2,2,3], 2) -> [1, 2]",
+    "functionName": "top_k_frequent",
+    "starterCode": "from collections import Counter\n\ndef top_k_frequent(nums: list[int], k: int) -> list[int]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Top 2 elements",
+        "callExpression": "top_k_frequent([1,1,1,2,2,3], 2)",
+        "expectedDisplay": "[1, 2]",
+        "assertionCode": "assert sorted(top_k_frequent([1,1,1,2,2,3], 2)) == [1, 2]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Single element",
+        "assertionCode": "assert top_k_frequent([42], 1) == [42]"
+      }
+    ],
+    "hints": [
+      "Count frequencies using `Counter(nums)`.",
+      "`Counter.most_common(k)` uses `heapq.nlargest` in O(n log k).",
+      "Alternatively, maintain a size-k min-heap of `(freq, val)` pairs.",
+      "return [x for x, _ in Counter(nums).most_common(k)]"
+    ],
+    "solutionCode": "from collections import Counter\n\ndef top_k_frequent(nums: list[int], k: int) -> list[int]:\n    return [x for x, _ in Counter(nums).most_common(k)]",
+    "solutionExplanation": "`Counter(nums).most_common(k)` runs in O(n log k) time using a bounded heap internally.",
+    "timeComplexity": "O(n log k)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-kth-largest", "ex-freq-count"]
+  },
+  {
+    "id": "ex-kth-largest",
+    "title": "Kth Largest Element in an Array",
+    "difficulty": "Advanced",
+    "chapterId": "ch6",
+    "conceptIds": ["con-heapq"],
+    "foundationTopic": "heapq",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Implementation from Chapter 6.8 and title from Chapter 11.3 Problem Map.",
+    "problemStatement": "Given an integer array `nums` and an integer `k`, return the `k`-th largest element in the array using a min-heap of size `k`.",
+    "inputOutputSpec": "kth_largest([3, 2, 1, 5, 6, 4], 2) -> 5",
+    "functionName": "kth_largest",
+    "starterCode": "import heapq\n\ndef kth_largest(nums: list[int], k: int) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "2nd largest in [3,2,1,5,6,4]",
+        "callExpression": "kth_largest([3, 2, 1, 5, 6, 4], 2)",
+        "expectedDisplay": "5",
+        "assertionCode": "assert kth_largest([3, 2, 1, 5, 6, 4], 2) == 5"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Duplicates in array",
+        "assertionCode": "assert kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) == 4"
+      }
+    ],
+    "hints": [
+      "Wait: do you want a max-heap of size n or a min-heap of size k?",
+      "Keep a min-heap `h` of the `k` largest values seen so far; when `len(h) > k`, pop the smallest.",
+      "At the end, the root `h[0]` is the smallest of the `k` largest—i.e., the `k`-th largest!",
+      "h = []\nfor x in nums:\n    heapq.heappush(h, x)\n    if len(h) > k: heapq.heappop(h)\nreturn h[0]"
+    ],
+    "solutionCode": "import heapq\n\ndef kth_largest(nums: list[int], k: int) -> int:\n    h = []\n    for x in nums:\n        heapq.heappush(h, x)\n        if len(h) > k:\n            heapq.heappop(h)\n    return h[0]",
+    "solutionExplanation": "Maintaining a min-heap of bounded size `k` runs in O(n log k) time and O(k) space.",
+    "timeComplexity": "O(n log k)",
+    "spaceComplexity": "O(k)",
+    "relatedProblemIds": ["ex-top-k-frequent", "ex-median-finder"]
+  },
+  {
+    "id": "ex-network-delay",
+    "title": "Network Delay Time (Dijkstra)",
+    "difficulty": "Advanced",
+    "chapterId": "ch6",
+    "conceptIds": ["con-heapq", "con-defaultdict"],
+    "foundationTopic": "heapq",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Title from Chapter 11.3 Problem Map; Dijkstra lazy-deletion template from Chapter 6.8.",
+    "problemStatement": "You are given `times` as directed weighted edges `[u, v, w]` among `n` nodes labeled `1..n`, and a source node `k`. Return the minimum time it takes for all `n` nodes to receive a signal sent from `k`, or `-1` if impossible.",
+    "inputOutputSpec": "network_delay_time([[2,1,1],[2,3,1],[3,4,1]], 4, 2) -> 2",
+    "functionName": "network_delay_time",
+    "starterCode": "import heapq\nfrom collections import defaultdict\n\ndef network_delay_time(times: list[list[int]], n: int, k: int) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Reach all 4 nodes in 2 units",
+        "callExpression": "network_delay_time([[2,1,1],[2,3,1],[3,4,1]], 4, 2)",
+        "expectedDisplay": "2",
+        "assertionCode": "assert network_delay_time([[2,1,1],[2,3,1],[3,4,1]], 4, 2) == 2"
+      },
+      {
+        "id": "t2",
+        "description": "Unreachable node returns -1",
+        "callExpression": "network_delay_time([[1,2,1]], 2, 2)",
+        "expectedDisplay": "-1",
+        "assertionCode": "assert network_delay_time([[1,2,1]], 2, 2) == -1"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Multiple paths with shorter relaxation",
+        "assertionCode": "assert network_delay_time([[1,2,5],[1,3,1],[3,2,2]], 3, 1) == 3"
+      }
+    ],
+    "hints": [
+      "Build an adjacency list `graph[u].append((v, w))` using `defaultdict(list)`.",
+      "Run Dijkstra with `heap = [(0, k)]` and `dist = {k: 0}`.",
+      "Skip stale heap entries with `if d > dist.get(u, float('inf')): continue` (lazy deletion).",
+      "After the heap empties, if `len(dist) == n` return `max(dist.values())`, else `-1`."
+    ],
+    "solutionCode": "import heapq\nfrom collections import defaultdict\n\ndef network_delay_time(times: list[list[int]], n: int, k: int) -> int:\n    graph = defaultdict(list)\n    for u, v, w in times:\n        graph[u].append((v, w))\n    dist = {k: 0}\n    heap = [(0, k)]\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist.get(u, float(\"inf\")):\n            continue\n        for v, w in graph[u]:\n            nd = d + w\n            if nd < dist.get(v, float(\"inf\")):\n                dist[v] = nd\n                heapq.heappush(heap, (nd, v))\n    return max(dist.values()) if len(dist) == n else -1",
+    "solutionExplanation": "Standard Dijkstra with lazy deletion handles positive weights cleanly without needing a decrease-key operation.",
+    "timeComplexity": "O(E log V)",
+    "spaceComplexity": "O(V + E)",
+    "relatedProblemIds": ["ex-kth-largest", "ex-rotting-oranges"]
+  },
+  {
+    "id": "ex-sliding-window-max",
+    "title": "Sliding Window Maximum (Monotonic Deque)",
+    "difficulty": "Advanced",
+    "chapterId": "ch6",
+    "conceptIds": ["con-bfs-deque"],
+    "foundationTopic": "deque and BFS",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Implementation from Chapter 6.7 and title from Chapter 11.3 Problem Map.",
+    "problemStatement": "Given an integer array `nums` and window size `k`, return a list of the maximum value in each contiguous sliding window of size `k` as it moves from left to right.",
+    "inputOutputSpec": "sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3) -> [3, 3, 5, 5, 6, 7]",
+    "functionName": "sliding_window_max",
+    "starterCode": "from collections import deque\n\ndef sliding_window_max(nums: list[int], k: int) -> list[int]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Sample window k=3",
+        "callExpression": "sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3)",
+        "expectedDisplay": "[3, 3, 5, 5, 6, 7]",
+        "assertionCode": "assert sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "k=1 and descending array",
+        "assertionCode": "assert sliding_window_max([9, 7, 5, 3], 2) == [9, 7, 5] and sliding_window_max([4], 1) == [4]"
+      }
+    ],
+    "hints": [
+      "Store INDICES (not values) in a `deque` so you know when the front element leaves the window.",
+      "Maintain decreasing values in the deque: pop from the back while `nums[dq[-1]] <= x`.",
+      "If `dq[0] <= i - k`, pop from the left.",
+      "Once `i >= k - 1`, append `nums[dq[0]]` to output."
+    ],
+    "solutionCode": "from collections import deque\n\ndef sliding_window_max(nums: list[int], k: int) -> list[int]:\n    dq, out = deque(), []\n    for i, x in enumerate(nums):\n        while dq and nums[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if dq[0] <= i - k:\n            dq.popleft()\n        if i >= k - 1:\n            out.append(nums[dq[0]])\n    return out",
+    "solutionExplanation": "Each index is pushed once and popped at most once, giving O(n) total time instead of O(nk).",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(k)",
+    "relatedProblemIds": ["ex-longest-substring", "ex-rotting-oranges"]
+  },
+  {
+    "id": "ex-combination-sum",
+    "title": "Combination Sum (Backtracking)",
+    "difficulty": "Advanced",
+    "chapterId": "ch5",
+    "conceptIds": ["con-backtracking"],
+    "foundationTopic": "Backtracking",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Practice task in Chapter 5.5 and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Given distinct positive integers `candidates` and a `target`, return all unique combinations of `candidates` where the chosen numbers sum to `target`. The same number may be chosen unlimited times.",
+    "inputOutputSpec": "combination_sum([2, 3, 6, 7], 7) -> [[2, 2, 3], [7]]",
+    "functionName": "combination_sum",
+    "starterCode": "def combination_sum(candidates: list[int], target: int) -> list[list[int]]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "[2,3,6,7], target 7",
+        "callExpression": "combination_sum([2, 3, 6, 7], 7)",
+        "expectedDisplay": "[[2, 2, 3], [7]]",
+        "assertionCode": "res = combination_sum([2, 3, 6, 7], 7)\nassert sorted(sorted(c) for c in res) == [[2, 2, 3], [7]]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "No solution returns empty list",
+        "assertionCode": "assert combination_sum([2], 1) == []"
+      }
+    ],
+    "hints": [
+      "Use a `start` index in `dfs(start, rem)` so you never generate duplicate permutations like `[2, 3, 2]` and `[3, 2, 2]`.",
+      "Because candidates can be reused, recurse with `i` (not `i + 1`) after choosing `candidates[i]`.",
+      "Remember to snapshot `res.append(path[:])` when `rem == 0` and `path.pop()` afterwards!",
+      "Sort `candidates` first to prune early when `candidates[i] > rem`."
+    ],
+    "solutionCode": "def combination_sum(candidates: list[int], target: int) -> list[list[int]]:\n    candidates = sorted(candidates)\n    res, path = [], []\n    def dfs(start, rem):\n        if rem == 0:\n            res.append(path[:])\n            return\n        for i in range(start, len(candidates)):\n            if candidates[i] > rem:\n                break\n            path.append(candidates[i])\n            dfs(i, rem - candidates[i])\n            path.pop()\n    dfs(0, target)\n    return res",
+    "solutionExplanation": "Sorting enables early loop termination (`break`), and `path[:]` prevents the backtracking snapshot aliasing bug.",
+    "timeComplexity": "O(N^(T/M + 1)) worst case",
+    "spaceComplexity": "O(T/M) recursion stack",
+    "relatedProblemIds": ["ex-subsets", "ex-climbing-stairs"]
+  },
+  {
+    "id": "ex-subsets",
+    "title": "Subsets (Backtracking)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch5",
+    "conceptIds": ["con-backtracking", "con-shallow-deep-copy"],
+    "foundationTopic": "Backtracking",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Implementation from Chapter 5.5 and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Given an integer array `nums` of unique elements, return all possible subsets (the power set).",
+    "inputOutputSpec": "subsets([1, 2]) -> [[1, 2], [1], [2], []]",
+    "functionName": "subsets",
+    "starterCode": "def subsets(nums: list[int]) -> list[list[int]]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Power set of [1, 2, 3]",
+        "callExpression": "subsets([1, 2, 3])",
+        "expectedDisplay": "8 subsets",
+        "assertionCode": "res = subsets([1, 2, 3])\nassert len(res) == 8 and sorted(res) == sorted([[], [1], [2], [3], [1,2], [1,3], [2,3], [1,2,3]])"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty input",
+        "assertionCode": "assert subsets([]) == [[]]"
+      }
+    ],
+    "hints": [
+      "At index `i`, choose either to include `nums[i]` or skip it.",
+      "Snapshot `path[:]` when `i == len(nums)`.",
+      "Don't forget `path.pop()` after exploring the include branch.",
+      "res, path = [], []\ndef dfs(i):\n    if i == len(nums):\n        res.append(path[:])\n        return\n    path.append(nums[i])\n    dfs(i + 1)\n    path.pop()\n    dfs(i + 1)\ndfs(0)\nreturn res"
+    ],
+    "solutionCode": "def subsets(nums: list[int]) -> list[list[int]]:\n    res, path = [], []\n    def dfs(i):\n        if i == len(nums):\n            res.append(path[:])\n            return\n        path.append(nums[i])\n        dfs(i + 1)\n        path.pop()\n        dfs(i + 1)\n    dfs(0)\n    return res",
+    "solutionExplanation": "Binary choice tree with `path[:]` snapshot avoids reference aliasing across stored subsets.",
+    "timeComplexity": "O(n * 2^n)",
+    "spaceComplexity": "O(n) recursion depth",
+    "relatedProblemIds": ["ex-combination-sum", "ex-copy-grid"]
+  },
+  {
+    "id": "ex-implement-trie",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Advanced",
+    "chapterId": "ch7",
+    "conceptIds": ["con-design-classes"],
+    "foundationTopic": "Class-based design",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact design class from Chapter 7.7 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Implement a `Trie` class with `insert(word)`, `search(word)`, and `starts_with(prefix)` (also support `startsWith(prefix)` if desired).",
+    "inputOutputSpec": "t = Trie(); t.insert('apple'); t.search('apple') -> True; t.search('app') -> False; t.starts_with('app') -> True",
+    "functionName": "Trie",
+    "starterCode": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.end = False\n\nclass Trie:\n    def __init__(self):\n        pass\n    def insert(self, word: str) -> None:\n        pass\n    def search(self, word: str) -> bool:\n        pass\n    def starts_with(self, prefix: str) -> bool:\n        pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "insert / search / starts_with",
+        "callExpression": "t = Trie(); t.insert('apple'); t.insert('app')",
+        "expectedDisplay": "search('app')=True, search('ap')=False, starts_with('ap')=True",
+        "assertionCode": "t = Trie()\nt.insert('apple')\nassert t.search('apple') is True\nassert t.search('app') is False\nassert t.starts_with('app') is True\nt.insert('app')\nassert t.search('app') is True\nassert t.starts_with('c') is False"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty Trie lookups",
+        "assertionCode": "t = Trie()\nassert t.search('') is False and t.starts_with('') is True"
+      }
+    ],
+    "hints": [
+      "Give each `TrieNode` a `children` dict and `end = False` flag.",
+      "In `insert`, `node = node.children.setdefault(ch, TrieNode())` walks and creates missing nodes cleanly.",
+      "Write a shared `_walk(s)` helper for both `search` and `starts_with`.",
+      "`search` checks `node is not None and node.end`; `starts_with` checks `node is not None`."
+    ],
+    "solutionCode": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.end = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.end = True\n    def _walk(self, s: str):\n        node = self.root\n        for ch in s:\n            if ch not in node.children:\n                return None\n            node = node.children[ch]\n        return node\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and node.end\n    def starts_with(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None",
+    "solutionExplanation": "Each operation walks at most `L` characters (`L` = word length) with O(1) dictionary transitions per character.",
+    "timeComplexity": "O(L) per operation",
+    "spaceComplexity": "O(total characters inserted)",
+    "relatedProblemIds": ["ex-lru-cache", "ex-union-find"]
+  },
+  {
+    "id": "ex-union-find",
+    "title": "Union-Find (Disjoint Set Union)",
+    "difficulty": "Advanced",
+    "chapterId": "ch7",
+    "conceptIds": ["con-design-classes"],
+    "foundationTopic": "Union-Find",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact design class from Chapter 7.7 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Implement `UnionFind(n)` with `find(x)` (using path compression/halving), `union(a, b)` (returning `True` if merged, `False` if already connected, using union by size), `connected(a, b)`, and `self.components`.",
+    "inputOutputSpec": "uf = UnionFind(4); uf.union(0, 1) -> True; uf.connected(0, 1) -> True; uf.components -> 3",
+    "functionName": "UnionFind",
+    "starterCode": "class UnionFind:\n    def __init__(self, n: int):\n        pass\n    def find(self, x: int) -> int:\n        pass\n    def union(self, a: int, b: int) -> bool:\n        pass\n    def connected(self, a: int, b: int) -> bool:\n        pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Unions, cycle detection, component count",
+        "callExpression": "uf = UnionFind(6); uf.union(0,1); uf.union(1,2); uf.union(0,2)",
+        "expectedDisplay": "True, True, False, components=4",
+        "assertionCode": "uf = UnionFind(6)\nassert uf.union(0, 1) is True\nassert uf.union(1, 2) is True\nassert uf.union(0, 2) is False\nassert uf.connected(0, 2) is True\nassert uf.connected(0, 5) is False\nassert uf.components == 4"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Cycle detection on graph edges",
+        "assertionCode": "uf2 = UnionFind(4)\nedges = [(0,1),(1,2),(2,3),(3,1)]\nassert [e for e in edges if not uf2.union(*e)] == [(3, 1)]"
+      }
+    ],
+    "hints": [
+      "Initialize `parent = list(range(n))`, `size = [1] * n`, `components = n`.",
+      "In `find(x)`, path halving is iterative: `self.parent[x] = self.parent[self.parent[x]]; x = self.parent[x]`.",
+      "In `union(a, b)`, find roots `ra, rb`; if equal return `False`.",
+      "Swap `ra, rb` if `size[ra] < size[rb]`, then attach `parent[rb] = ra`, add sizes, and decrement `components`."
+    ],
+    "solutionCode": "class UnionFind:\n    def __init__(self, n: int):\n        self.parent = list(range(n))\n        self.size = [1] * n\n        self.components = n\n    def find(self, x: int) -> int:\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]\n            x = self.parent[x]\n        return x\n    def union(self, a: int, b: int) -> bool:\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.size[ra] < self.size[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        self.size[ra] += self.size[rb]\n        self.components -= 1\n        return True\n    def connected(self, a: int, b: int) -> bool:\n        return self.find(a) == self.find(b)",
+    "solutionExplanation": "Path halving + union by size bounds tree depth to inverse Ackermann α(n), practically O(1) per operation.",
+    "timeComplexity": "O(α(n)) amortized per operation",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-number-of-islands", "ex-implement-trie"]
+  },
+  {
+    "id": "ex-lru-cache",
+    "title": "LRU Cache (O(1) get and put)",
+    "difficulty": "Advanced",
+    "chapterId": "ch7",
+    "conceptIds": ["con-design-classes", "con-ordereddict"],
+    "foundationTopic": "Class-based design",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact design class from Chapter 7.7 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Design `LRUCache(capacity)` supporting `get(key)` (returns value or `-1`, marking key most recently used) and `put(key, value)` (updates or inserts, evicting the least recently used key when exceeding `capacity`). Both must run in O(1) average time.",
+    "inputOutputSpec": "c = LRUCache(2); c.put(1,1); c.put(2,2); c.get(1)->1; c.put(3,3) evicts 2; c.get(2)->-1",
+    "functionName": "LRUCache",
+    "starterCode": "class Node:\n    def __init__(self, key=0, val=0):\n        self.key, self.val = key, val\n        self.prev = self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        pass\n    def get(self, key: int) -> int:\n        pass\n    def put(self, key: int, value: int) -> None:\n        pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Standard eviction sequence",
+        "callExpression": "c = LRUCache(2); c.put(1,1); c.put(2,2); c.get(1); c.put(3,3)",
+        "expectedDisplay": "[1, -1, -1, 3, 4]",
+        "assertionCode": "c = LRUCache(2)\nc.put(1, 1); c.put(2, 2)\nout = [c.get(1)]\nc.put(3, 3)\nout.append(c.get(2))\nc.put(4, 4)\nout += [c.get(1), c.get(3), c.get(4)]\nassert out == [1, -1, -1, 3, 4]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Updating existing key promotes it without evicting",
+        "assertionCode": "c = LRUCache(2)\nc.put(1, 10); c.put(2, 20); c.put(1, 15); c.put(3, 30)\nassert c.get(1) == 15 and c.get(2) == -1 and c.get(3) == 30"
+      }
+    ],
+    "hints": [
+      "Pair a dictionary `self.map` (`key -> Node`) with a doubly linked list bounded by dummy `head` and `tail` nodes.",
+      "Write two helpers: `_remove(node)` and `_add_front(node)` (inserts right after `self.head`).",
+      "On `get(key)`, move the node to front; on `put`, remove old node if present, insert new node at front, and evict `self.tail.prev` if `len(self.map) > self.cap`.",
+      "Always remember `del self.map[lru.key]` when evicting!"
+    ],
+    "solutionCode": "class Node:\n    def __init__(self, key=0, val=0):\n        self.key, self.val = key, val\n        self.prev = self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.map = {}\n        self.head, self.tail = Node(), Node()\n        self.head.next, self.tail.prev = self.tail, self.head\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n    def _add_front(self, node):\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n    def get(self, key: int) -> int:\n        if key not in self.map:\n            return -1\n        node = self.map[key]\n        self._remove(node)\n        self._add_front(node)\n        return node.val\n    def put(self, key: int, value: int) -> None:\n        if key in self.map:\n            self._remove(self.map[key])\n        node = Node(key, value)\n        self.map[key] = node\n        self._add_front(node)\n        if len(self.map) > self.cap:\n            lru = self.tail.prev\n            self._remove(lru)\n            del self.map[lru.key]",
+    "solutionExplanation": "Dummy head/tail sentinels remove empty-list edge cases so `_remove` and `_add_front` execute in O(1).",
+    "timeComplexity": "O(1) average for get and put",
+    "spaceComplexity": "O(capacity)",
+    "relatedProblemIds": ["ex-randomized-set", "ex-implement-trie"]
+  },
+  {
+    "id": "ex-median-finder",
+    "title": "Median Finder (Two Heaps)",
+    "difficulty": "Advanced",
+    "chapterId": "ch6",
+    "conceptIds": ["con-heapq", "con-design-classes"],
+    "foundationTopic": "heapq",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact design class from Chapter 6.8 / 7.7 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Implement `MedianFinder` with `add(x)` (adds an integer from a data stream) and `median()` (returns the median of all elements so far as a float or int).",
+    "inputOutputSpec": "add(5)->5, add(2)->3.5, add(8)->5, add(1)->3.5",
+    "functionName": "MedianFinder",
+    "starterCode": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        pass\n    def add(self, x: int) -> None:\n        pass\n    def median(self) -> float:\n        pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Stream [5, 2, 8, 1]",
+        "callExpression": "mf = MedianFinder(); [mf.add(x) or mf.median() for x in [5, 2, 8, 1]]",
+        "expectedDisplay": "[5, 3.5, 5, 3.5]",
+        "assertionCode": "mf = MedianFinder()\nout = []\nfor x in [5, 2, 8, 1]:\n    mf.add(x)\n    out.append(mf.median())\nassert out == [5, 3.5, 5, 3.5]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Negative stream values",
+        "assertionCode": "mf = MedianFinder()\nfor x in [-1, -2, -3]: mf.add(x)\nassert mf.median() == -2"
+      }
+    ],
+    "hints": [
+      "Split numbers into two heaps: `small` (max-heap via negatives for lower half) and `large` (min-heap for upper half).",
+      "Keep `len(small) >= len(large)` and `len(small) - len(large) <= 1`.",
+      "Push `-x` to `small`, pop `-small[0]` into `large`, and rebalance back to `small` if `len(large) > len(small)`.",
+      "If `len(small) > len(large)` return `-small[0]`, else `(-small[0] + large[0]) / 2`."
+    ],
+    "solutionCode": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.small = []\n        self.large = []\n    def add(self, x: int) -> None:\n        heapq.heappush(self.small, -x)\n        heapq.heappush(self.large, -heapq.heappop(self.small))\n        if len(self.large) > len(self.small):\n            heapq.heappush(self.small, -heapq.heappop(self.large))\n    def median(self) -> float:\n        if len(self.small) > len(self.large):\n            return -self.small[0]\n        return (-self.small[0] + self.large[0]) / 2",
+    "solutionExplanation": "Passing every element through `small` then `large` preserves the ordering invariant `max(small) <= min(large)` in O(log n) per insert and O(1) median query.",
+    "timeComplexity": "O(log n) add, O(1) median",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-kth-largest", "ex-randomized-set"]
+  },
+  {
+    "id": "ex-randomized-set",
+    "title": "RandomizedSet (O(1) Insert, Delete, Random)",
+    "difficulty": "Advanced",
+    "chapterId": "ch7",
+    "conceptIds": ["con-design-classes"],
+    "foundationTopic": "Class-based design",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact design class from Chapter 7.7 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Implement `RandomizedSet` supporting `insert(val)`, `remove(val)`, and `get_random()` all in average O(1) time.",
+    "inputOutputSpec": "rs.insert(1)->True, rs.insert(2)->True, rs.insert(1)->False, rs.remove(1)->True, rs.get_random()->2",
+    "functionName": "RandomizedSet",
+    "starterCode": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        pass\n    def insert(self, val: int) -> bool:\n        pass\n    def remove(self, val: int) -> bool:\n        pass\n    def get_random(self) -> int:\n        pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Insert, duplicate insert, remove, random",
+        "callExpression": "rs = RandomizedSet(); rs.insert(1); rs.insert(2); rs.remove(1)",
+        "expectedDisplay": "True, True, False, True, False, get_random() == 2",
+        "assertionCode": "rs = RandomizedSet()\nassert rs.insert(1) is True\nassert rs.insert(2) is True\nassert rs.insert(1) is False\nassert rs.remove(1) is True\nassert rs.remove(9) is False\nassert rs.get_random() == 2"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Removing the last element works cleanly",
+        "assertionCode": "rs = RandomizedSet()\nrs.insert(10)\nassert rs.remove(10) is True and rs.remove(10) is False"
+      }
+    ],
+    "hints": [
+      "A list gives O(1) `random.choice`, while a dict gives O(1) existence checks.",
+      "Store `val -> index_in_items` in `self.pos`.",
+      "To remove `val` in O(1), overwrite `items[i]` with `last = items[-1]`, update `pos[last] = i`, then `items.pop()` and `del pos[val]`.",
+      "Notice updating `pos[last] = i` BEFORE `del pos[val]` handles the case where `val == last`!"
+    ],
+    "solutionCode": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.items, self.pos = [], {}\n    def insert(self, val: int) -> bool:\n        if val in self.pos:\n            return False\n        self.pos[val] = len(self.items)\n        self.items.append(val)\n        return True\n    def remove(self, val: int) -> bool:\n        if val not in self.pos:\n            return False\n        i, last = self.pos[val], self.items[-1]\n        self.items[i] = last\n        self.pos[last] = i\n        self.items.pop()\n        del self.pos[val]\n        return True\n    def get_random(self) -> int:\n        return random.choice(self.items)",
+    "solutionExplanation": "Swap-with-last turns middle list deletion from O(n) into O(1).",
+    "timeComplexity": "O(1) average per operation",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-lru-cache", "ex-median-finder"]
+  },
+  {
+    "id": "ex-min-stack",
+    "title": "MinStack (O(1) get_min)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch7",
+    "conceptIds": ["con-design-classes"],
+    "foundationTopic": "Class-based design",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact design class from Chapter 7.7 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Implement `MinStack` supporting `push(val)`, `pop()`, `top()`, and `get_min()` all in O(1) time.",
+    "inputOutputSpec": "push 2, 5, 1, 4 -> get_min() == 1; pop -> 1; pop -> get_min() == 2, top() == 5",
+    "functionName": "MinStack",
+    "starterCode": "class MinStack:\n    def __init__(self):\n        pass\n    def push(self, val: int) -> None:\n        pass\n    def pop(self) -> None:\n        pass\n    def top(self) -> int:\n        pass\n    def get_min(self) -> int:\n        pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Push and pop sequence",
+        "callExpression": "s = MinStack(); [s.push(v) for v in (2,5,1,4)]",
+        "expectedDisplay": "1, 1, 2, 5",
+        "assertionCode": "s = MinStack()\nfor v in (2, 5, 1, 4): s.push(v)\nassert s.get_min() == 1\ns.pop()\nassert s.get_min() == 1\ns.pop()\nassert s.get_min() == 2 and s.top() == 5"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Duplicate minimum values",
+        "assertionCode": "s = MinStack()\ns.push(3); s.push(3); s.pop()\nassert s.get_min() == 3"
+      }
+    ],
+    "hints": [
+      "Store `(val, min_so_far)` pairs on `self.stack`.",
+      "When pushing `val`, compute `cur_min = min(val, self.stack[-1][1]) if self.stack else val`.",
+      "`top()` returns `self.stack[-1][0]`; `get_min()` returns `self.stack[-1][1]`.",
+      "All four operations take O(1) time."
+    ],
+    "solutionCode": "class MinStack:\n    def __init__(self):\n        self.stack = []\n    def push(self, val: int) -> None:\n        cur_min = min(val, self.stack[-1][1]) if self.stack else val\n        self.stack.append((val, cur_min))\n    def pop(self) -> None:\n        self.stack.pop()\n    def top(self) -> int:\n        return self.stack[-1][0]\n    def get_min(self) -> int:\n        return self.stack[-1][1]",
+    "solutionExplanation": "Recording the prefix minimum alongside every value makes popping automatically restore the previous minimum in O(1).",
+    "timeComplexity": "O(1) per operation",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-lru-cache", "ex-implement-trie"]
+  },
+  {
+    "id": "ex-koko-bananas",
+    "title": "Koko Eating Bananas (Binary Search on Answer)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch6",
+    "conceptIds": ["con-bisect", "con-floor-mod"],
+    "foundationTopic": "bisect and binary search",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Implementation from Chapter 6.9 (`min_eating_speed`) and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Given banana `piles` and `h` hours (`h >= len(piles)`), find the minimum integer eating speed `k` (bananas per hour) such that all bananas can be eaten within `h` hours.",
+    "inputOutputSpec": "min_eating_speed([3, 6, 7, 11], 8) -> 4",
+    "functionName": "min_eating_speed",
+    "starterCode": "def min_eating_speed(piles: list[int], h: int) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "[3,6,7,11], h=8 -> 4",
+        "callExpression": "min_eating_speed([3, 6, 7, 11], 8)",
+        "expectedDisplay": "4",
+        "assertionCode": "assert min_eating_speed([3, 6, 7, 11], 8) == 4"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Tight deadline h == len(piles)",
+        "assertionCode": "assert min_eating_speed([30, 11, 23, 4, 20], 5) == 30"
+      }
+    ],
+    "hints": [
+      "The predicate `can_finish(k)` is monotonic: False...False True...True.",
+      "Hours needed for pile `p` at speed `k` is `(p + k - 1) // k` (integer ceiling division!).",
+      "Binary search `k` in `[1, max(piles)]` using the `first_true` template (`while lo < hi:`).",
+      "If `can_finish(mid)`: `hi = mid`, else `lo = mid + 1`."
+    ],
+    "solutionCode": "def min_eating_speed(piles: list[int], h: int) -> int:\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if sum((p + mid - 1) // mid for p in piles) <= h:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "solutionExplanation": "Uses integer ceiling division `(p + mid - 1) // mid` and the `first_true` binary-search template on `[1, max(piles)]`.",
+    "timeComplexity": "O(n log(max(piles)))",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-binary-search"]
+  },
+  {
+    "id": "ex-longest-consecutive",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Intermediate",
+    "chapterId": "ch6",
+    "conceptIds": ["con-set-membership"],
+    "foundationTopic": "dict and set",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Implementation from Chapter 6.4 (`longest_consecutive`) and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Given an unsorted array of integers `nums`, return the length of the longest consecutive elements sequence in O(n) time.",
+    "inputOutputSpec": "longest_consecutive([100, 4, 200, 1, 3, 2]) -> 4",
+    "functionName": "longest_consecutive",
+    "starterCode": "def longest_consecutive(nums: list[int]) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Sample sequence [1,2,3,4]",
+        "callExpression": "longest_consecutive([100, 4, 200, 1, 3, 2])",
+        "expectedDisplay": "4",
+        "assertionCode": "assert longest_consecutive([100, 4, 200, 1, 3, 2]) == 4"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty and duplicate elements",
+        "assertionCode": "assert longest_consecutive([]) == 0 and longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]) == 9"
+      }
+    ],
+    "hints": [
+      "Put all numbers into a `set` for O(1) lookup.",
+      "Only start counting upwards from `x` if `x - 1 not in s` (i.e. `x` is the start of a streak).",
+      "Each number is visited at most twice overall, guaranteeing O(n) total time.",
+      "s, best = set(nums), 0\nfor x in s:\n    if x - 1 not in s:\n        y = x\n        while y + 1 in s: y += 1\n        best = max(best, y - x + 1)\nreturn best"
+    ],
+    "solutionCode": "def longest_consecutive(nums: list[int]) -> int:\n    s, best = set(nums), 0\n    for x in s:\n        if x - 1 not in s:\n            y = x\n            while y + 1 in s:\n                y += 1\n            best = max(best, y - x + 1)\n    return best",
+    "solutionExplanation": "Starting `while y + 1 in s` solely at sequence heads (`x - 1 not in s`) ensures O(n) total work.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-two-sum", "ex-group-anagrams"]
+  },
+  {
+    "id": "ex-counting-bits",
+    "title": "Counting Bits (Brian Kernighan Trick)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch2",
+    "conceptIds": ["con-bit-tricks"],
+    "foundationTopic": "Integers and bits",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Chapter 2 Practice Task 3 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Given a non-negative integer `n`, return an array `ans` of length `n + 1` where `ans[i]` is the number of 1-bits in the binary representation of `i`.",
+    "inputOutputSpec": "count_bits(5) -> [0, 1, 1, 2, 1, 2]",
+    "functionName": "count_bits",
+    "starterCode": "def count_bits(n: int) -> list[int]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "n=5",
+        "callExpression": "count_bits(5)",
+        "expectedDisplay": "[0, 1, 1, 2, 1, 2]",
+        "assertionCode": "assert count_bits(5) == [0, 1, 1, 2, 1, 2]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "n=0 and n=8",
+        "assertionCode": "assert count_bits(0) == [0] and count_bits(8)[-1] == 1"
+      }
+    ],
+    "hints": [
+      "You can use `i.bit_count()` in Python 3.10+, or DP with `ans[i] = ans[i & (i - 1)] + 1`!",
+      "Recall `i & (i - 1)` clears the lowest set bit.",
+      "`ans = [0] * (n + 1)` and loop `for i in range(1, n + 1): ans[i] = ans[i & (i - 1)] + 1`.",
+      "return [i.bit_count() for i in range(n + 1)] works too!"
+    ],
+    "solutionCode": "def count_bits(n: int) -> list[int]:\n    ans = [0] * (n + 1)\n    for i in range(1, n + 1):\n        ans[i] = ans[i & (i - 1)] + 1\n    return ans",
+    "solutionExplanation": "Using `i & (i - 1)` computes each count in O(1) from an already-computed smaller value, running in O(n) total.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "relatedProblemIds": ["ex-single-number", "ex-reverse-integer"]
+  },
+  {
+    "id": "ex-rotate-image",
+    "title": "Rotate Image 90° Clockwise",
+    "difficulty": "Intermediate",
+    "chapterId": "ch4",
+    "conceptIds": ["con-loop-helpers", "con-aliasing"],
+    "foundationTopic": "Aliasing, copying, slicing",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Chapter 4.1 / Practice Task 1 and Chapter 11.3 Problem Map.",
+    "problemStatement": "Given an `n x n` 2D matrix, rotate the matrix by 90 degrees clockwise IN PLACE (modify `matrix` directly and return it as well for convenience).",
+    "inputOutputSpec": "rotate_matrix([[1,2,3],[4,5,6],[7,8,9]]) -> [[7,4,1],[8,5,2],[9,6,3]]",
+    "functionName": "rotate_matrix",
+    "starterCode": "def rotate_matrix(matrix: list[list[int]]) -> list[list[int]]:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "3x3 matrix in-place rotation",
+        "callExpression": "m = [[1,2,3],[4,5,6],[7,8,9]]; rotate_matrix(m)",
+        "expectedDisplay": "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+        "assertionCode": "m = [[1,2,3],[4,5,6],[7,8,9]]\nrotate_matrix(m)\nassert m == [[7,4,1],[8,5,2],[9,6,3]]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "1x1 and 2x2 matrices",
+        "assertionCode": "m1 = [[1]]; rotate_matrix(m1); assert m1 == [[1]]\nm2 = [[1,2],[3,4]]; rotate_matrix(m2); assert m2 == [[3,1],[4,2]]"
+      }
+    ],
+    "hints": [
+      "Remember the one-liner `[list(r) for r in zip(*matrix[::-1])]` creates a NEW matrix—to rotate IN PLACE, assign `matrix[:] = ...` or transpose + reverse rows.",
+      "Step 1: `matrix.reverse()` (flip top-to-bottom).",
+      "Step 2: Transpose across the diagonal by swapping `matrix[i][j], matrix[j][i]` for `j > i`.",
+      "Or `matrix[:] = [list(r) for r in zip(*matrix[::-1])]` mutates the outer list in place!"
+    ],
+    "solutionCode": "def rotate_matrix(matrix: list[list[int]]) -> list[list[int]]:\n    matrix.reverse()\n    n = len(matrix)\n    for i in range(n):\n        for j in range(i + 1, n):\n            matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]\n    return matrix",
+    "solutionExplanation": "Reversing rows then transposing achieves true O(1) extra space in-place clockwise 90° rotation.",
+    "timeComplexity": "O(n²)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-copy-grid"]
+  },
+  {
+    "id": "ex-largest-number",
+    "title": "Largest Number (cmp_to_key)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch4",
+    "conceptIds": ["con-sorting-keys"],
+    "foundationTopic": "Sorting and keys",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact example from Chapter 4.5 and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Given a list of non-negative integers `nums`, arrange them such that they form the largest number and return it as a string.",
+    "inputOutputSpec": "largest_number([3, 30, 34, 5, 9]) -> '9534330'",
+    "functionName": "largest_number",
+    "starterCode": "from functools import cmp_to_key\n\ndef largest_number(nums: list[int]) -> str:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "[3, 30, 34, 5, 9] -> '9534330'",
+        "callExpression": "largest_number([3, 30, 34, 5, 9])",
+        "expectedDisplay": "'9534330'",
+        "assertionCode": "assert largest_number([3, 30, 34, 5, 9]) == '9534330'"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "All zeros returns '0'",
+        "assertionCode": "assert largest_number([0, 0]) == '0'"
+      }
+    ],
+    "hints": [
+      "Convert numbers to strings first.",
+      "Write `compare(a, b)` returning `-1` if `a + b > b + a`, `1` if `a + b < b + a`, else `0`.",
+      "Sort with `key=cmp_to_key(compare)` and join.",
+      "Watch the edge case `[0, 0]`—if the joined result starts with `'0'`, return `'0'`!"
+    ],
+    "solutionCode": "from functools import cmp_to_key\n\ndef largest_number(nums: list[int]) -> str:\n    def compare(a, b):\n        if a + b > b + a:\n            return -1\n        if a + b < b + a:\n            return 1\n        return 0\n    res = \"\".join(sorted(map(str, nums), key=cmp_to_key(compare)))\n    return \"0\" if res[0] == \"0\" else res",
+    "solutionExplanation": "`cmp_to_key` adapts a pairwise comparator `a + b > b + a` for Timsort, with a leading-zero guard for `[0, 0]`.",
+    "timeComplexity": "O(n log n * k)",
+    "spaceComplexity": "O(n * k)",
+    "relatedProblemIds": ["ex-merge-intervals", "ex-basic-sorting"]
+  },
+  {
+    "id": "ex-house-robber",
+    "title": "House Robber (Bottom-Up DP)",
+    "difficulty": "Intermediate",
+    "chapterId": "ch5",
+    "conceptIds": ["con-memoization"],
+    "foundationTopic": "Recursion and memoization",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Implementation from Chapter 5.4 and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Given non-negative integers `nums` representing money at each house along a street, return the maximum amount you can rob without robbing two adjacent houses.",
+    "inputOutputSpec": "rob([2, 7, 9, 3, 1]) -> 12",
+    "functionName": "rob",
+    "starterCode": "def rob(nums: list[int]) -> int:\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "[1,2,3,1] and [2,7,9,3,1]",
+        "callExpression": "rob([1, 2, 3, 1]), rob([2, 7, 9, 3, 1])",
+        "expectedDisplay": "(4, 12)",
+        "assertionCode": "assert rob([1, 2, 3, 1]) == 4 and rob([2, 7, 9, 3, 1]) == 12"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty and single house",
+        "assertionCode": "assert rob([]) == 0 and rob([5]) == 5"
+      }
+    ],
+    "hints": [
+      "At house `i`, choose max of `nums[i] + best(i-2)` vs `best(i-1)`.",
+      "Track `prev2 = prev1 = 0`.",
+      "Update `prev2, prev1 = prev1, max(prev1, prev2 + x)` for each `x in nums`.",
+      "Return `prev1`."
+    ],
+    "solutionCode": "def rob(nums: list[int]) -> int:\n    prev2 = prev1 = 0\n    for x in nums:\n        prev2, prev1 = prev1, max(prev1, prev2 + x)\n    return prev1",
+    "solutionExplanation": "Rolling state variables achieve O(n) time and O(1) space.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-climbing-stairs"]
+  },
+  {
+    "id": "ex-peeking-iterator",
+    "title": "Peeking Iterator",
+    "difficulty": "Intermediate",
+    "chapterId": "ch7",
+    "conceptIds": ["con-generators"],
+    "foundationTopic": "Iterators and generators",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Exact class from Chapter 7.6 and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Design `PeekingIterator(iterator)` supporting `peek()`, `next()`, and `hasNext()` without consuming elements prematurely.",
+    "inputOutputSpec": "pi = PeekingIterator(iter([1,2,3])); pi.next()->1; pi.peek()->2; pi.next()->2; pi.next()->3; pi.hasNext()->False",
+    "functionName": "PeekingIterator",
+    "starterCode": "class PeekingIterator:\n    def __init__(self, iterator):\n        pass\n    def peek(self):\n        pass\n    def next(self):\n        pass\n    def hasNext(self) -> bool:\n        pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "Iterator [1, 2, 3]",
+        "callExpression": "pi = PeekingIterator(iter([1, 2, 3]))",
+        "expectedDisplay": "1, 2, 2, 3, False",
+        "assertionCode": "pi = PeekingIterator(iter([1, 2, 3]))\nassert pi.next() == 1\nassert pi.peek() == 2\nassert pi.next() == 2\nassert pi.next() == 3\nassert pi.hasNext() is False"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty iterator",
+        "assertionCode": "pi = PeekingIterator(iter([]))\nassert pi.hasNext() is False"
+      }
+    ],
+    "hints": [
+      "Keep a one-element lookahead buffer `self._next` and `self._has_next`.",
+      "Write `_advance()` using `try: self._next = next(self.it) except StopIteration: self._has_next = False`.",
+      "Call `self._advance()` in `__init__` and inside `next()` after saving `val = self._next`.",
+      "`peek()` just returns `self._next`."
+    ],
+    "solutionCode": "class PeekingIterator:\n    def __init__(self, iterator):\n        self.it = iterator\n        self._has_next, self._next = True, None\n        self._advance()\n    def _advance(self):\n        try:\n            self._next = next(self.it)\n        except StopIteration:\n            self._has_next = False\n    def peek(self):\n        return self._next\n    def next(self):\n        val = self._next\n        self._advance()\n        return val\n    def hasNext(self) -> bool:\n        return self._has_next",
+    "solutionExplanation": "Caching one element ahead allows O(1) `peek()`, `next()`, and `hasNext()` even on lazy generators.",
+    "timeComplexity": "O(1) per call",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-reverse-linked-list"]
+  },
+  {
+    "id": "ex-reverse-linked-list",
+    "title": "Reverse Linked List",
+    "difficulty": "Beginner",
+    "chapterId": "ch7",
+    "conceptIds": ["con-nodes"],
+    "foundationTopic": "Linked lists and trees",
+    "isFromSourceMap": true,
+    "statementSourceNote": "Implementation from Chapter 7.2 and title in Chapter 11.3 Problem Map.",
+    "problemStatement": "Given the `head` of a singly linked list (`ListNode(val, next)`), reverse the list and return the reversed list's head.",
+    "inputOutputSpec": "reverse_list(build_list([1, 2, 3, 4])) -> [4, 3, 2, 1]",
+    "functionName": "reverse_list",
+    "starterCode": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef reverse_list(head):\n    pass\n",
+    "visibleTests": [
+      {
+        "id": "t1",
+        "description": "4-node list",
+        "callExpression": "reverse_list([1, 2, 3, 4])",
+        "expectedDisplay": "[4, 3, 2, 1]",
+        "assertionCode": "def _bld(vs):\n    d = t = ListNode()\n    for v in vs: t.next = ListNode(v); t = t.next\n    return d.next\ndef _tol(h):\n    o = []\n    while h: o.append(h.val); h = h.next\n    return o\nassert _tol(reverse_list(_bld([1,2,3,4]))) == [4,3,2,1]"
+      }
+    ],
+    "hiddenTests": [
+      {
+        "id": "h1",
+        "description": "Empty and single node",
+        "assertionCode": "assert reverse_list(None) is None\nn = ListNode(9)\nassert reverse_list(n).val == 9"
+      }
+    ],
+    "hints": [
+      "Remember the 4 steps: remember next, flip pointer, advance prev, advance head.",
+      "Initialize `prev = None`.",
+      "Loop `while head:` saving `nxt = head.next` first.",
+      "Set `head.next = prev`, `prev = head`, `head = nxt`, then return `prev`."
+    ],
+    "solutionCode": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef reverse_list(head):\n    prev = None\n    while head:\n        nxt = head.next\n        head.next = prev\n        prev = head\n        head = nxt\n    return prev",
+    "solutionExplanation": "Iterative pointer reversal works in O(n) time and O(1) space without risking recursion limit errors on long lists.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "relatedProblemIds": ["ex-peeking-iterator"]
+  }
+]

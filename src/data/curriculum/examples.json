@@ -1,0 +1,694 @@
+[
+  {
+    "id": "ex-1-1a",
+    "lessonId": "ch1-1",
+    "chapterId": "ch1",
+    "title": "Names, Aliasing, and Shallow Copy (Section 1.1)",
+    "code": "a = [1, 2, 3]\nb = a            # b is another NAME for the same list object\nb.append(4)\nprint(a)         # a changed too!\nprint(a is b)    # same object?\nc = a[:]         # a shallow COPY: a new list object\nc.append(5)\nprint(a, c)\nprint(a == [1, 2, 3, 4], a is c)\nprint(id(a) == id(b), id(a) == id(c))",
+    "output": "[1, 2, 3, 4]\nTrue\n[1, 2, 3, 4] [1, 2, 3, 4, 5]\nTrue False\nTrue False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-1", "sectionTitle": "1.1 Names point at objects", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-1-1b",
+    "lessonId": "ch1-1",
+    "chapterId": "ch1",
+    "title": "Passing References: Mutate vs Rebind (Section 1.1)",
+    "code": "def mutate(lst):\n    lst.append(99)        # changes the caller's list\ndef rebind(lst):\n    lst = [0]             # only re-points the LOCAL name\n    return lst\ndef bump(n):\n    n += 1                # ints are immutable: local rebinding only\na = [1]\nmutate(a)\nprint(a)\nrebind(a)\nprint(a)\nn = 5\nbump(n)\nprint(n)",
+    "output": "[1, 99]\n[1, 99]\n5",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-1", "sectionTitle": "1.1 Names point at objects", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-1-2",
+    "lessonId": "ch1-2",
+    "chapterId": "ch1",
+    "title": "Mutable vs Immutable Objects (Section 1.2)",
+    "code": "s = \"abc\"\ntry:\n    s[0] = \"x\"\nexcept TypeError as e:\n    print(\"str:\", e)\n\nt = (1, 2, [3])\nt[2].append(4)          # the tuple itself did not change...\nprint(t)                # ...but the list INSIDE it did\ntry:\n    t[0] = 9\nexcept TypeError as e:\n    print(\"tuple:\", e)\n\nx = 10\ny = x\ny += 1                  # y now points to a NEW int object\nprint(x, y)",
+    "output": "str: 'str' object does not support item assignment\n(1, 2, [3, 4])\ntuple: 'tuple' object does not support item assignment\n10 11",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-2", "sectionTitle": "1.2 Mutable vs immutable", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-1-3",
+    "lessonId": "ch1-3",
+    "chapterId": "ch1",
+    "title": "Hashability, Tuples, Frozensets & Anagram Keys (Section 1.3)",
+    "code": "d = {}\ntry:\n    d[[1, 2]] = \"list key\"\nexcept TypeError as e:\n    print(e)\n\nd[(1, 2)] = \"tuple key\"             # tuples of hashables are fine\nprint(d)\n\nvisited = set()\nvisited.add((0, 0))                  # grid cells as (row, col)\nvisited.add((0, 1))\nprint((0, 1) in visited, (5, 5) in visited)\n\ngroups = {frozenset({1, 2}): \"pair\"}    # frozenset: an immutable set\nprint(groups[frozenset({2, 1})])\n\n# Canonical key for anagrams: the sorted letters\nprint(\"\".join(sorted(\"listen\")) == \"\".join(sorted(\"silent\")))",
+    "output": "unhashable type: 'list'\n{(1, 2): 'tuple key'}\nTrue False\npair\nTrue",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-3", "sectionTitle": "1.3 Hashability: what can be a dict key or set member", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-1-4",
+    "lessonId": "ch1-4",
+    "chapterId": "ch1",
+    "title": "The [[0]*m]*n Aliasing Trap (Section 1.4)",
+    "code": "bad = [[0] * 3] * 3            # three references to ONE row\nbad[0][0] = 1\nprint(\"bad :\", bad)\nprint(bad[0] is bad[1])\n\ngood = [[0] * 3 for _ in range(3)]   # three separate rows\ngood[0][0] = 1\nprint(\"good:\", good)\nprint(good[0] is good[1])\n\nbuckets_bad = [[]] * 3               # same trap with empty lists\nbuckets_bad[0].append(\"x\")\nprint(buckets_bad)\nbuckets = [[] for _ in range(3)]\nbuckets[0].append(\"x\")\nprint(buckets)",
+    "output": "bad : [[1, 0, 0], [1, 0, 0], [1, 0, 0]]\nTrue\ngood: [[1, 0, 0], [0, 0, 0], [0, 0, 0]]\nFalse\n[['x'], ['x'], ['x']]\n[['x'], [], []]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-4", "sectionTitle": "1.4 Aliasing: the [[0]*m]*n trap", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-1-5",
+    "lessonId": "ch1-5",
+    "chapterId": "ch1",
+    "title": "Shallow Copy vs Deep Copy (Section 1.5)",
+    "code": "import copy\na = [[1, 2], [3]]\nshallow = a.copy()          # same as a[:] or list(a)\ndeep = copy.deepcopy(a)\na[0].append(99)\nprint(\"a      :\", a)\nprint(\"shallow:\", shallow)  # the inner list is SHARED\nprint(\"deep   :\", deep)     # fully independent\n\ngrid = [[1, 2], [3, 4]]\nclone = [row[:] for row in grid]    # idiomatic 2-D copy, no import needed\nclone[0][0] = 100\nprint(grid, clone)",
+    "output": "a      : [[1, 2, 99], [3]]\nshallow: [[1, 2, 99], [3]]\ndeep   : [[1, 2], [3]]\n[[1, 2], [3, 4]] [[100, 2], [3, 4]]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-5", "sectionTitle": "1.5 Copying: shallow vs deep", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-1-6a",
+    "lessonId": "ch1-6",
+    "chapterId": "ch1",
+    "title": "Slicing Basics and Copy Behavior (Section 1.6)",
+    "code": "a = [10, 20, 30, 40, 50]\nprint(a[1:4], a[:2], a[3:], a[-2:], a[::2], a[::-1])\nb = a[1:]            # a brand-new list; O(len) work\nb[0] = 99\nprint(a)             # original untouched\na[1:3] = [7, 8, 9]   # slice assignment can even change the length\nprint(a)\ns = \"interview\"\nprint(s[::-1], s[2:5], s[-3:])\nprint(a[10:20], a[-100:2])   # out-of-range slices never raise",
+    "output": "[20, 30, 40] [10, 20] [40, 50] [40, 50] [10, 30, 50] [50, 40, 30, 20, 10]\n[10, 20, 30, 40, 50]\n[10, 7, 8, 9, 40, 50]\nweivretni ter iew\n[] [10, 7]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-6", "sectionTitle": "1.6 Slicing: powerful, but it copies", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-1-6b",
+    "lessonId": "ch1-6",
+    "chapterId": "ch1",
+    "title": "Hidden Quadratic Copy Cost of Slicing in Recursion (Section 1.6)",
+    "code": "def sum_slicing(a, counter):\n    if not a:\n        return 0\n    counter[0] += len(a) - 1          # elements copied by a[1:]\n    return a[0] + sum_slicing(a[1:], counter)\n\ndef sum_index(a, i=0):\n    if i == len(a):\n        return 0\n    return a[i] + sum_index(a, i + 1) # no copying at all\n\nfor n in (10, 100, 500):\n    counter = [0]\n    data = list(range(n))\n    assert sum_slicing(data, counter) == sum_index(data)\n    print(f\"n={n:4d}  elements copied by slicing: {counter[0]}\")",
+    "output": "n=  10  elements copied by slicing: 45\nn= 100  elements copied by slicing: 4950\nn= 500  elements copied by slicing: 124750",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 1, "chapterTitle": "The Python Data Model", "sectionId": "ch1-6", "sectionTitle": "1.6 Slicing: powerful, but it copies", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-2-1",
+    "lessonId": "ch2-1",
+    "chapterId": "ch2",
+    "title": "Arbitrary Precision Integers & 32-bit Overflow Simulation (Section 2.1)",
+    "code": "import math\nprint(2 ** 100)\nprint(math.factorial(25))\nINT_MAX, INT_MIN = 2**31 - 1, -2**31\nprint(INT_MAX + 1 > INT_MAX)       # Python never overflows\n\ndef to_int32(x):\n    \"\"\"Simulate C/Java 32-bit signed overflow.\"\"\"\n    x &= 0xFFFFFFFF\n    return x - (1 << 32) if x & 0x80000000 else x\n\nprint(to_int32(INT_MAX + 1), to_int32(2**32 + 5))",
+    "output": "1267650600228229401496703205376\n15511210043330985984000000\nTrue\n-2147483648 5",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 2, "chapterTitle": "Numbers, Math and Bit Tricks", "sectionId": "ch2-1", "sectionTitle": "2.1 Integers never overflow", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-2-2",
+    "lessonId": "ch2-2",
+    "chapterId": "ch2",
+    "title": "Floor Division, Modulo, and Circular Indexing (Section 2.2)",
+    "code": "print(7 / 2, 7 // 2, -7 // 2)          # floor division goes DOWN\nprint(int(-7 / 2))                      # truncation toward zero (C++ style)\nprint(-7 % 3, 7 % -3, 7 % 3)            # result takes the sign of the divisor\nprint(divmod(-7, 3), divmod(17, 5))\na, b = 17, 5                            # ceiling division without floats\nprint((a + b - 1) // b, -(-a // b))\nn = 5                                   # wrap-around indexes\nprint((3 + 4) % n, (-1) % n)            # circular array: -1 -> 4",
+    "output": "3.5 3 -4\n-3\n2 -2 1\n(-3, 2) (3, 2)\n4 4\n2 4",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 2, "chapterTitle": "Numbers, Math and Bit Tricks", "sectionId": "ch2-2", "sectionTitle": "2.2 Division, floor and modulo", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-2-3",
+    "lessonId": "ch2-3",
+    "chapterId": "ch2",
+    "title": "Floats, Infinity Sentinels, and Precision Loss (Section 2.3)",
+    "code": "import math\nprint(0.1 + 0.2, 0.1 + 0.2 == 0.3)\nprint(math.isclose(0.1 + 0.2, 0.3))\ninf = float(\"inf\")\nprint(inf > 10**18, -inf < -10**18, math.inf == inf)\nbest = inf\nfor x in [5, 3, 9]:\n    best = min(best, x)\nprint(best)\n# round-half-even, plus binary-float representation error:\nprint(round(2.5), round(3.5), round(2.675, 2))\nbig = 10**20 + 1\nprint(big, int(big / 1))               # float math silently loses the +1",
+    "output": "0.30000000000000004 False\nTrue\nTrue True True\n3\n2 4 2.67\n100000000000000000001 100000000000000000000",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 2, "chapterTitle": "Numbers, Math and Bit Tricks", "sectionId": "ch2-3", "sectionTitle": "2.3 Floats and infinity", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-2-4",
+    "lessonId": "ch2-4",
+    "chapterId": "ch2",
+    "title": "Bitwise Tricks, XOR, and Bitmask Subsets (Section 2.4)",
+    "code": "x = 0b101101\nprint(x, bin(x), bin(x).count(\"1\"), x.bit_count())\nprint(x & 1, (x >> 2) & 1)                          # lowest bit; bit at index 2\nprint(x | (1 << 1), x & ~(1 << 0), x ^ (1 << 3))    # set / clear / toggle a bit\nprint(x & (x - 1))                  # clear the lowest set bit\nprint(x & -x)                       # isolate the lowest set bit\nprint(int(\"101\", 2), int(\"ff\", 16), format(10, \"08b\"))\nnums = [4, 1, 2, 1, 2]              # XOR trick: the number appearing once\nans = 0\nfor n in nums:\n    ans ^= n\nprint(ans)\nprint([n for n in range(1, 20) if n & (n - 1) == 0])   # powers of two\nitems = [\"a\", \"b\", \"c\"]             # all subsets via bitmasks\nfor mask in range(1 << len(items)):\n    print(mask, [items[i] for i in range(len(items)) if mask >> i & 1])",
+    "output": "45 0b101101 4 4\n1 1\n47 44 37\n44\n1\n5 255 00001010\n4\n[1, 2, 4, 8, 16]\n0 []\n1 ['a']\n2 ['b']\n3 ['a', 'b']\n4 ['c']\n5 ['a', 'c']\n6 ['b', 'c']\n7 ['a', 'b', 'c']",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 2, "chapterTitle": "Numbers, Math and Bit Tricks", "sectionId": "ch2-4", "sectionTitle": "2.4 Bit manipulation", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-2-5",
+    "lessonId": "ch2-5",
+    "chapterId": "ch2",
+    "title": "math Module & Modular Arithmetic (Section 2.5)",
+    "code": "import math\nprint(math.gcd(12, 18), math.lcm(4, 6), math.isqrt(99))\nprint(math.comb(5, 2), math.perm(5, 2))\nprint(math.floor(-2.5), math.ceil(-2.5), math.log2(1024), math.sqrt(16))\nprint(2 ** 10, pow(2, 10), pow(2, 10, 1000))   # pow(a, b, mod): modular power\nprint(pow(3, -1, 11))                 # modular inverse: 3 * 4 = 12 = 1 (mod 11)\nMOD = 10**9 + 7\nprint((10**18 * 10**18) % MOD)                 # big products are safe in Python",
+    "output": "6 12 9\n10 20\n-3 -2 10.0 4.0\n1024 1024 24\n4\n2401",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 2, "chapterTitle": "Numbers, Math and Bit Tricks", "sectionId": "ch2-5", "sectionTitle": "2.5 The math module", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-2-6",
+    "lessonId": "ch2-6",
+    "chapterId": "ch2",
+    "title": "Working with Digits (Section 2.6)",
+    "code": "n = 12345\nprint(sum(int(d) for d in str(n)))        # easy way\ntotal, m = 0, n\nwhile m:                                   # no strings: peel digits with divmod\n    m, d = divmod(m, 10)\n    total += d\nprint(total)\nprint(int(str(n)[::-1]))                   # reverse the digits\nprint(len(str(n)), list(map(int, str(n))))",
+    "output": "15\n15\n54321\n5 [1, 2, 3, 4, 5]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 2, "chapterTitle": "Numbers, Math and Bit Tricks", "sectionId": "ch2-6", "sectionTitle": "2.6 Working with digits", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-3-1",
+    "lessonId": "ch3-1",
+    "chapterId": "ch3",
+    "title": "Building Strings with Lists and join (Section 3.1)",
+    "code": "words = [\"dsa\", \"in\", \"python\"]\ns = \"\"                          # SLOW pattern: += may copy the string each time\nfor w in words:\n    s += w + \" \"\nparts = []                        # FAST pattern: collect parts, join once\nfor w in words:\n    parts.append(w)\nprint(\" \".join(parts), \"|\", \"\".join(parts), \"|\", \"-\".join(parts))\nchars = list(\"hello\")\nchars[0] = \"J\"                    # mutate as a list...\nprint(\"\".join(chars))             # ...then convert back",
+    "output": "dsa in python | dsainpython | dsa-in-python\nJello",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 3, "chapterTitle": "Strings", "sectionId": "ch3-1", "sectionTitle": "3.1 Immutable sequences: build with lists, then join", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-3-2",
+    "lessonId": "ch3-2",
+    "chapterId": "ch3",
+    "title": "Essential String Methods (Section 3.2)",
+    "code": "s = \"  Hello, World 2026!  \"\nt = s.strip()\nprint(repr(t), t.lower(), t.upper())\nprint(t.split(\", \"), t.split(), \"a,b,,c\".split(\",\"))\nprint(t.startswith(\"Hello\"), t.endswith(\"!\"), t.find(\"World\"), t.find(\"xyz\"))\nprint(t.count(\"l\"), t.replace(\"l\", \"L\", 2), t.partition(\",\"))\nprint(\"abc\".isalpha(), \"abc1\".isalnum(), \"123\".isdigit(), \"ab c\".isalpha())\nprint(\"a-b-c\".rsplit(\"-\", 1), repr(\"  x \".lstrip()), \"xxhixx\".strip(\"x\"))\ntry:\n    t.index(\"xyz\")\nexcept ValueError as e:\n    print(\"index raises:\", e)\nprint(\"\" in \"abc\", \"abc\" in \"xabcx\", \"ab\" < \"b\", \"Z\" < \"a\")",
+    "output": "'Hello, World 2026!' hello, world 2026! HELLO, WORLD 2026!\n['Hello', 'World 2026!'] ['Hello,', 'World', '2026!'] ['a', 'b', '', 'c']\nTrue True 7 -1\n3 HeLLo, World 2026! ('Hello', ',', ' World 2026!')\nTrue True True False\n['a-b', 'c'] 'x ' hi\nindex raises: substring not found\nTrue True True True",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 3, "chapterTitle": "Strings", "sectionId": "ch3-2", "sectionTitle": "3.2 The methods worth knowing", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-3-3",
+    "lessonId": "ch3-3",
+    "chapterId": "ch3",
+    "title": "ord(), chr(), Frequency Array, and Caesar Shift (Section 3.3)",
+    "code": "from collections import Counter\n\ndef is_anagram(s, t):\n    if len(s) != len(t):\n        return False\n    freq = [0] * 26\n    for a, b in zip(s, t):\n        freq[ord(a) - ord(\"a\")] += 1\n        freq[ord(b) - ord(\"a\")] -= 1\n    return not any(freq)\n\nprint(ord(\"a\"), ord(\"A\"), ord(\"0\"), chr(97), chr(ord(\"a\") + 25))\nprint(is_anagram(\"listen\", \"silent\"), is_anagram(\"rat\", \"car\"))\nprint(Counter(\"listen\") == Counter(\"silent\"))\n\ndef shift(s, k):                      # Caesar shift\n    return \"\".join(chr((ord(c) - 97 + k) % 26 + 97) for c in s)\nprint(shift(\"xyz\", 3))",
+    "output": "97 65 48 a z\nTrue False\nTrue\nabc",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 3, "chapterTitle": "Strings", "sectionId": "ch3-3", "sectionTitle": "3.3 Characters as numbers", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-3-4",
+    "lessonId": "ch3-4",
+    "chapterId": "ch3",
+    "title": "Palindromes and Two Pointers (Section 3.4)",
+    "code": "def is_palindrome(s):\n    cleaned = [c.lower() for c in s if c.isalnum()]\n    return cleaned == cleaned[::-1]\n\ndef is_palindrome_2ptr(s):            # O(1) extra space\n    l, r = 0, len(s) - 1\n    while l < r:\n        while l < r and not s[l].isalnum():\n            l += 1\n        while l < r and not s[r].isalnum():\n            r -= 1\n        if s[l].lower() != s[r].lower():\n            return False\n        l, r = l + 1, r - 1\n    return True\n\nfor text in [\"A man, a plan, a canal: Panama\", \"race a car\"]:\n    print(is_palindrome(text), is_palindrome_2ptr(text))",
+    "output": "True True\nFalse False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 3, "chapterTitle": "Strings", "sectionId": "ch3-4", "sectionTitle": "3.4 Palindromes and two pointers", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-3-5",
+    "lessonId": "ch3-5",
+    "chapterId": "ch3",
+    "title": "f-strings for Output and Debugging (Section 3.5)",
+    "code": "x, name, pi = 42, \"dsa\", 3.14159265\nprint(f\"{name}: {x}\")\nprint(f\"{x=}  {pi:.2f}  {x:>6}  {x:<6}|  {x:06d}  {x:b}  {1234567:,}\")\nprint(f\"{'left':<8}|{'right':>8}|{'mid':^8}|\")\nrow = [3, 14, 159]\nprint(\" \".join(f\"{v:3d}\" for v in row))",
+    "output": "dsa: 42\nx=42  3.14      42  42    |  000042  101010  1,234,567\nleft    |   right|  mid   |\n  3  14 159",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 3, "chapterTitle": "Strings", "sectionId": "ch3-5", "sectionTitle": "3.5 f-strings for output and debugging", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-1",
+    "lessonId": "ch4-1",
+    "chapterId": "ch4",
+    "title": "range, enumerate, and zip (Section 4.1)",
+    "code": "print(list(range(5)), list(range(2, 8, 2)), list(range(5, 0, -1)))\na = [\"x\", \"y\", \"z\"]\nfor i in range(len(a) - 1, -1, -1):      # reverse index loop\n    print(i, a[i], end=\"  \")\nprint()\nfor i, v in enumerate(a, start=1):\n    print(i, v, end=\"  \")\nprint()\nnames, scores = [\"ann\", \"bob\", \"cy\"], [90, 85]\nprint(list(zip(names, scores)))          # stops at the shortest\nmatrix = [[1, 2, 3], [4, 5, 6]]\nprint(list(zip(*matrix)))                # transpose\nprint([list(r) for r in zip(*matrix[::-1])])   # rotate 90 degrees clockwise\nprint(dict(zip(names, scores)))\nfor x, y in zip(a, a[1:]):               # adjacent pairs\n    print(x + y, end=\" \")\nprint()\nfor i in reversed(range(3)):\n    print(i, end=\" \")\nprint()",
+    "output": "[0, 1, 2, 3, 4] [2, 4, 6] [5, 4, 3, 2, 1]\n2 z  1 y  0 x  \n1 x  2 y  3 z  \n[('ann', 90), ('bob', 85)]\n[(1, 4), (2, 5), (3, 6)]\n[[4, 1], [5, 2], [6, 3]]\n{'ann': 90, 'bob': 85}\nxy yz \n2 1 0 ",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-1", "sectionTitle": "4.1 range, enumerate and zip", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-2",
+    "lessonId": "ch4-2",
+    "chapterId": "ch4",
+    "title": "Unpacking, Swapping, and Target-Order Trap (Section 4.2)",
+    "code": "a, b = 1, 2\na, b = b, a\nprint(a, b)\nfirst, *rest = [1, 2, 3, 4]\n*init, last = [1, 2, 3, 4]\nhead, *mid, tail = \"abcde\"\nprint(first, rest, init, last, head, mid, tail)\npairs = [(1, \"a\"), (2, \"b\")]\nfor i, (num, ch) in enumerate(pairs):\n    print(i, num, ch, end=\" | \")\nprint()\n(r, c), dist = (2, 3), 7                 # nested unpack of a queue item\nprint(r, c, dist)\n\n# A classic trap: the right side is evaluated first, but the left-hand\n# targets are assigned LEFT TO RIGHT, so a[i] changes before a[a[i]].\na = [1, 2, 0]\ni = 0\na[i], a[a[i]] = a[a[i]], a[i]\nprint(\"buggy swap:\", a)\na = [1, 2, 0]\nj = a[i]\na[i], a[j] = a[j], a[i]\nprint(\"safe swap :\", a)",
+    "output": "2 1\n1 [2, 3, 4] [1, 2, 3] 4 a ['b', 'c', 'd'] e\n0 1 a | 1 2 b | \n2 3 7\nbuggy swap: [2, 2, 1]\nsafe swap : [2, 1, 0]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-2", "sectionTitle": "4.2 Unpacking and swapping", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-3",
+    "lessonId": "ch4-3",
+    "chapterId": "ch4",
+    "title": "Comprehensions and Generator Expressions (Section 4.3)",
+    "code": "nums = [1, 2, 3, 4, 5, 6]\nprint([x * x for x in nums if x % 2 == 0])\nprint([x if x % 2 else -x for x in nums])             # conditional expression\nprint({x % 3 for x in nums}, {x: x * x for x in nums[:3]})\ngrid = [[r * 3 + c for c in range(3)] for r in range(3)]\nprint(grid)\nprint([v for row in grid for v in row])              # flatten: outer loop first\nprint(sum(x for x in nums if x > 3), max(len(w) for w in [\"a\", \"abc\", \"ab\"]))\nprint(sum(1 for x in nums if x % 2 == 0))             # count matches\ngen = (x * 2 for x in range(5))                       # generator: lazy\nprint(next(gen), next(gen), list(gen))",
+    "output": "[4, 16, 36]\n[1, -2, 3, -4, 5, -6]\n{0, 1, 2} {1: 1, 2: 4, 3: 9}\n[[0, 1, 2], [3, 4, 5], [6, 7, 8]]\n[0, 1, 2, 3, 4, 5, 6, 7, 8]\n15 3\n3\n0 2 [4, 6, 8]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-3", "sectionTitle": "4.3 Comprehensions and generator expressions", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-4",
+    "lessonId": "ch4-4",
+    "chapterId": "ch4",
+    "title": "Built-in Functions Replacing Loops (Section 4.4)",
+    "code": "nums = [3, -1, 4, 1, 5]\nprint(any(x < 0 for x in nums), all(x > -5 for x in nums))\nprint(min(nums), max(nums), sum(nums), len(nums), sorted(nums, reverse=True))\nprint(max([], default=-1), min([\"bb\", \"a\", \"ccc\"], key=len))\nprint(max(range(len(nums)), key=lambda i: nums[i]))    # index of the max\nprint(list(map(str, nums)), list(filter(lambda x: x > 0, nums)))\nprint(list(reversed(nums)), nums[::-1] == list(reversed(nums)))\nd = {\"a\": 3, \"b\": 9, \"c\": 5}\nprint(max(d, key=d.get), sorted(d, key=d.get))\nprint(sorted(d.items(), key=lambda kv: -kv[1]))",
+    "output": "True True\n-1 5 12 5 [5, 4, 3, 1, -1]\n-1 a\n4\n['3', '-1', '4', '1', '5'] [3, 4, 1, 5]\n[5, 1, 4, -1, 3] True\nb ['a', 'c', 'b']\n[('b', 9), ('c', 5), ('a', 3)]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-4", "sectionTitle": "4.4 Built-in functions that replace loops", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-5",
+    "lessonId": "ch4-5",
+    "chapterId": "ch4",
+    "title": "Sorting with Keys and cmp_to_key (Section 4.5)",
+    "code": "from collections import Counter\nfrom functools import cmp_to_key\n\nwords = [\"pear\", \"fig\", \"apple\", \"kiwi\", \"date\"]\nprint(sorted(words))                                   # returns a NEW list\nprint(sorted(words, key=len))                    # stable: ties keep input order\nprint(sorted(words, key=lambda w: (len(w), w)))      # length, then alphabetical\nprint(sorted(words, key=lambda w: (-len(w), w)))       # longest first, then A-Z\nintervals = [[5, 8], [1, 3], [2, 6]]\nintervals.sort(key=lambda iv: iv[0])                   # in place, returns None\nprint(intervals)\ncnt = Counter(\"mississippi\")\nprint(sorted(cnt, key=lambda ch: (-cnt[ch], ch)))      # freq desc, letter asc\nstudents = [(\"zed\", 90), (\"amy\", 90), (\"bob\", 70)]\nstudents.sort(key=lambda s: (-s[1], s[0]))\nprint(students)\n\ndef compare(a, b):             # custom comparator: build the LARGEST number\n    if a + b > b + a:\n        return -1              # a should come first\n    if a + b < b + a:\n        return 1\n    return 0\nnums = [3, 30, 34, 5, 9]\nprint(\"\".join(sorted(map(str, nums), key=cmp_to_key(compare))))\nprint([1, 2].sort())           # sort() returns None, a classic bug source",
+    "output": "['apple', 'date', 'fig', 'kiwi', 'pear']\n['fig', 'pear', 'kiwi', 'date', 'apple']\n['fig', 'date', 'kiwi', 'pear', 'apple']\n['apple', 'date', 'kiwi', 'pear', 'fig']\n[[1, 3], [2, 6], [5, 8]]\n['i', 's', 'p', 'm']\n[('amy', 90), ('zed', 90), ('bob', 70)]\n9534330\nNone",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-5", "sectionTitle": "4.5 Sorting in depth", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-6",
+    "lessonId": "ch4-6",
+    "chapterId": "ch4",
+    "title": "Loops, break, continue, and for-else (Section 4.6)",
+    "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            break\n    else:                       # runs only if the loop did NOT break\n        return True\n    return False\n\nprint([n for n in range(2, 30) if is_prime(n)])\ni = 0\nwhile True:\n    i += 1\n    if i % 2:\n        continue                # skip odd numbers\n    if i > 6:\n        break                   # leave the loop\n    print(i, end=\" \")\nprint()",
+    "output": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]\n2 4 6 ",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-6", "sectionTitle": "4.6 Loops: while, break, continue and for-else", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-7",
+    "lessonId": "ch4-7",
+    "chapterId": "ch4",
+    "title": "Truthiness vs None (Section 4.7)",
+    "code": "for v in [0, 1, [], [0], \"\", \" \", None, 0.0, {}, set()]:\n    print(repr(v), bool(v))\ndef first_or_none(a):\n    return a[0] if a else None\nprint(first_or_none([]), first_or_none([0]))\ncount = 0\nif not count:             # BUG-PRONE: 0 is falsy, but \"no value\" is None\n    print(\"treated 0 as missing\")\nprint(1 < 2 < 3, 0 <= 5 < 5)           # chained comparisons",
+    "output": "0 False\n1 True\n[] False\n[0] True\n'' False\n' ' True\nNone False\n0.0 False\n{} False\nset() False\nNone 0\ntreated 0 as missing\nTrue False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-7", "sectionTitle": "4.7 Truthiness and None", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-4-8",
+    "lessonId": "ch4-8",
+    "chapterId": "ch4",
+    "title": "Grid and Direction Idioms (Section 4.8)",
+    "code": "grid = [\"#.#\", \"...\", \"..#\"]\nrows, cols = len(grid), len(grid[0])\nDIRS4 = [(1, 0), (-1, 0), (0, 1), (0, -1)]\nDIRS8 = [(dr, dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if dr or dc]\n\ndef neighbors(r, c):\n    for dr, dc in DIRS4:\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != \"#\":\n            yield nr, nc\n\nprint(list(neighbors(1, 1)))\nprint(len(DIRS8))\nprint([(r, c) for r in range(rows) for c in range(cols) if grid[r][c] == \"#\"])\nprint([\"\".join(col) for col in zip(*grid)])      # columns as strings\ncells = [list(row) for row in grid]              # strings are immutable:\ncells[1][1] = \"X\"                                # convert rows to lists to edit\nprint([\"\".join(row) for row in cells])",
+    "output": "[(2, 1), (0, 1), (1, 2), (1, 0)]\n8\n[(0, 0), (0, 2), (2, 2)]\n['#..', '...', '#.#']\n['#.#', '.X.', '..#']",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 4, "chapterTitle": "Control Flow and the Built-ins You Must Know Cold", "sectionId": "ch4-8", "sectionTitle": "4.8 Grid and direction idioms", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-5-1",
+    "lessonId": "ch5-1",
+    "chapterId": "ch5",
+    "title": "Mutable Default Trap & *args/**kwargs (Section 5.1)",
+    "code": "def bad(x, acc=[]):\n    acc.append(x)\n    return acc\nprint(bad(1), bad(2), bad(3))       # all three prints show the SAME list\n\ndef good(x, acc=None):\n    if acc is None:\n        acc = []\n    acc.append(x)\n    return acc\nprint(good(1), good(2))\n\ndef args_demo(a, b=2, *args, key=None, **kwargs):\n    return a, b, args, key, kwargs\nprint(args_demo(1))\nprint(args_demo(1, 5, 6, 7, key=\"k\", z=0))",
+    "output": "[1, 2, 3] [1, 2, 3] [1, 2, 3]\n[1] [2]\n(1, 2, (), None, {})\n(1, 5, (6, 7), 'k', {'z': 0})",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 5, "chapterTitle": "Functions, Scope and Recursion", "sectionId": "ch5-1", "sectionTitle": "5.1 Function basics: defaults, *args and **kwargs", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-5-2",
+    "lessonId": "ch5-2",
+    "chapterId": "ch5",
+    "title": "Scope, nonlocal, and Late-Binding Closures (Section 5.2)",
+    "code": "def count_evens(nums):\n    count = 0\n    def visit(i):\n        nonlocal count           # without this: UnboundLocalError\n        if i == len(nums):\n            return\n        if nums[i] % 2 == 0:\n            count += 1\n        visit(i + 1)\n    visit(0)\n    return count\nprint(count_evens([1, 2, 4, 7, 8]))\n\ndef broken():\n    total = 0\n    def add():\n        total += 1               # assignment makes `total` local to add()\n    try:\n        add()\n    except UnboundLocalError as e:\n        print(type(e).__name__, \"raised\")\nbroken()\n\ndef mutate_ok():\n    seen = []                    # mutating (not rebinding) needs no nonlocal\n    def add(x):\n        seen.append(x)\n    add(1)\n    add(2)\n    return seen\nprint(mutate_ok())\n\nfuncs = [lambda: i for i in range(3)]          # late-binding closure trap\nprint([f() for f in funcs])\nfuncs = [lambda i=i: i for i in range(3)]      # fix: bind i as a default arg\nprint([f() for f in funcs])",
+    "output": "3\nUnboundLocalError raised\n[1, 2]\n[2, 2, 2]\n[0, 1, 2]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 5, "chapterTitle": "Functions, Scope and Recursion", "sectionId": "ch5-2", "sectionTitle": "5.2 Scope, closures and nonlocal", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-5-3",
+    "lessonId": "ch5-3",
+    "chapterId": "ch5",
+    "title": "Recursion Limit and Iterative DFS (Section 5.3)",
+    "code": "import sys\nprint(sys.getrecursionlimit())\n\ndef depth(n):\n    return 0 if n == 0 else 1 + depth(n - 1)\n\nprint(depth(500))\ntry:\n    depth(100000)\nexcept RecursionError:\n    print(\"RecursionError raised\")\n\nsys.setrecursionlimit(5000)        # Option 1: raise the limit (use with care)\nprint(depth(3000))\n\ndef dfs_iter(graph, start):        # Option 2: explicit stack (iterative DFS)\n    seen, stack, order = set(), [start], []\n    while stack:\n        node = stack.pop()\n        if node in seen:\n            continue\n        seen.add(node)\n        order.append(node)\n        for nxt in reversed(graph[node]):\n            if nxt not in seen:\n                stack.append(nxt)\n    return order\n\ng = {1: [2, 3], 2: [4], 3: [4], 4: []}\nprint(dfs_iter(g, 1))",
+    "output": "1000\n500\nRecursionError raised\n3000\n[1, 2, 4, 3]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 5, "chapterTitle": "Functions, Scope and Recursion", "sectionId": "ch5-3", "sectionTitle": "5.3 Recursion and the recursion limit", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-5-4a",
+    "lessonId": "ch5-4",
+    "chapterId": "ch5",
+    "title": "Memoization with @cache vs Naive Recursion (Section 5.4)",
+    "code": "from functools import cache\n\ncalls = 0\ndef fib_slow(n):\n    global calls\n    calls += 1\n    return n if n < 2 else fib_slow(n - 1) + fib_slow(n - 2)\nprint(fib_slow(20), \"calls:\", calls)\n\ncalls = 0\n@cache\ndef fib_fast(n):\n    global calls\n    calls += 1\n    return n if n < 2 else fib_fast(n - 1) + fib_fast(n - 2)\nprint(fib_fast(20), \"calls:\", calls)\nprint(fib_fast.cache_info())\nfib_fast.cache_clear()\n\ndef climb(n, memo=None):               # manual memo dict: works with any key\n    memo = {} if memo is None else memo\n    if n <= 1:\n        return 1\n    if n not in memo:\n        memo[n] = climb(n - 1, memo) + climb(n - 2, memo)\n    return memo[n]\nprint(climb(30))",
+    "output": "6765 calls: 21891\n6765 calls: 21\nCacheInfo(hits=18, misses=21, maxsize=None, currsize=21)\n1346269",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 5, "chapterTitle": "Functions, Scope and Recursion", "sectionId": "ch5-4", "sectionTitle": "5.4 Memoization with functools.cache", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-5-4b",
+    "lessonId": "ch5-4",
+    "chapterId": "ch5",
+    "title": "House Robber: Top-Down @cache vs Bottom-Up O(1) Space (Section 5.4)",
+    "code": "from functools import cache\n\ndef rob_topdown(nums):\n    @cache\n    def best(i):                        # best loot from houses i..end\n        if i >= len(nums):\n            return 0\n        return max(nums[i] + best(i + 2), best(i + 1))\n    return best(0)\n\ndef rob_bottomup(nums):\n    prev2 = prev1 = 0                   # best up to i-2, best up to i-1\n    for x in nums:\n        prev2, prev1 = prev1, max(prev1, prev2 + x)\n    return prev1\n\nfor arr in ([1, 2, 3, 1], [2, 7, 9, 3, 1], [5]):\n    print(arr, rob_topdown(arr), rob_bottomup(arr))",
+    "output": "[1, 2, 3, 1] 4 4\n[2, 7, 9, 3, 1] 12 12\n[5] 5 5",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 5, "chapterTitle": "Functions, Scope and Recursion", "sectionId": "ch5-4", "sectionTitle": "5.4 Memoization with functools.cache", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-5-5",
+    "lessonId": "ch5-5",
+    "chapterId": "ch5",
+    "title": "Backtracking Template: Subsets, Snapshot Bug & Permutations (Section 5.5)",
+    "code": "def subsets(nums):\n    res, path = [], []\n    def dfs(i):\n        if i == len(nums):\n            res.append(path[:])        # SNAPSHOT: copy the path\n            return\n        path.append(nums[i])           # choose\n        dfs(i + 1)                     # explore\n        path.pop()                     # un-choose\n        dfs(i + 1)                     # explore without it\n    dfs(0)\n    return res\nprint(subsets([1, 2, 3]))\n\ndef subsets_bug(nums):\n    res, path = [], []\n    def dfs(i):\n        if i == len(nums):\n            res.append(path)           # BUG: the same list object every time\n            return\n        path.append(nums[i])\n        dfs(i + 1)\n        path.pop()\n        dfs(i + 1)\n    dfs(0)\n    return res\nprint(subsets_bug([1, 2, 3]))\n\ndef permutations(nums):\n    res, used, path = [], [False] * len(nums), []\n    def dfs():\n        if len(path) == len(nums):\n            res.append(path[:])\n            return\n        for i, x in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(x)\n            dfs()\n            path.pop()\n            used[i] = False\n    dfs()\n    return res\nprint(permutations([1, 2, 3]))",
+    "output": "[[1, 2, 3], [1, 2], [1, 3], [1], [2, 3], [2], [3], []]\n[[], [], [], [], [], [], [], []]\n[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 5, "chapterTitle": "Functions, Scope and Recursion", "sectionId": "ch5-5", "sectionTitle": "5.5 The backtracking template", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-1",
+    "lessonId": "ch6-1",
+    "chapterId": "ch6",
+    "title": "list Operations, Stack Usage, and Mutating While Iterating (Section 6.1)",
+    "code": "a = [3, 1, 4]\na.append(1)              # O(1) amortized\na.extend([5, 9])         # O(k)\na.insert(1, 7)           # O(n): shifts everything right\nprint(a)\nprint(a.pop())           # O(1): remove last\nprint(a.pop(0))          # O(n): remove first (shifts everything left)\nprint(a)\nprint(a.index(4), a.count(1), 4 in a)   # all O(n)\na.remove(1)              # removes the FIRST 1 only; O(n)\nprint(a)\ndel a[0]                 # O(n)\na += [0, 0]              # in-place extend\nb = a + [8]              # a NEW list\na.sort()\na.reverse()\nprint(a, b, len(a), a[-1], a[-2])\nstack = []\nstack.append(\"x\")\nstack.append(\"y\")\nprint(stack[-1], stack.pop(), stack.pop(), not stack)\n\nnums = [1, 2, 2, 3]      # Trap: removing while iterating skips items\nfor x in nums:\n    if x == 2:\n        nums.remove(x)\nprint(nums)                                  # one 2 survived!\nprint([x for x in [1, 2, 2, 3] if x != 2])   # build a new list instead",
+    "output": "[3, 7, 1, 4, 1, 5, 9]\n9\n3\n[7, 1, 4, 1, 5]\n2 2 True\n[7, 4, 1, 5]\n[5, 4, 1, 0, 0] [4, 1, 5, 0, 0, 8] 5 0 0\ny y x True\n[1, 2, 3]\n[1, 3]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-1", "sectionTitle": "6.1 list: your array and your stack", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-3",
+    "lessonId": "ch6-3",
+    "chapterId": "ch6",
+    "title": "dict Idioms, Two Sum, Merge, and Mutation Error (Section 6.3)",
+    "code": "d = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nprint(d.get(\"z\"), d.get(\"z\", 0), \"a\" in d, len(d))\nd[\"a\"] += 10\nprint(d.pop(\"b\"))\nprint(d.setdefault(\"q\", []))\nprint(d)\ndel d[\"c\"]\nfor k, v in d.items():\n    print(k, v, end=\"; \")\nprint()\nprint(list(d.keys()), list(d.values()))\n\ncnt = {}                               # counting idiom\nfor ch in \"banana\":\n    cnt[ch] = cnt.get(ch, 0) + 1\nprint(cnt)\n\ndef two_sum(nums, target):             # Two Sum: value -> index\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i\nprint(two_sum([2, 7, 11, 15], 9))\n\nprint({\"a\": 1} | {\"b\": 2, \"a\": 3})     # merge (3.9+); right side wins\nprint({v: k for k, v in {\"x\": 1, \"y\": 2}.items()})   # invert a dict\ntry:\n    for k in d:\n        d[k + \"!\"] = 0                 # changing size while iterating\nexcept RuntimeError as e:\n    print(\"RuntimeError:\", e)",
+    "output": "None 0 True 3\n2\n[]\n{'a': 11, 'c': 3, 'q': []}\na 11; q []; \n['a', 'q'] [11, []]\n{'b': 1, 'a': 3, 'n': 2}\n[0, 1]\n{'a': 3, 'b': 2}\n{1: 'x', 2: 'y'}\nRuntimeError: dictionary changed size during iteration",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-3", "sectionTitle": "6.3 dict: the interview workhorse", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-4",
+    "lessonId": "ch6-4",
+    "chapterId": "ch6",
+    "title": "set Operations and Longest Consecutive Sequence (Section 6.4)",
+    "code": "s = {3, 1, 2}\ns.add(2)\ns.add(9)\ns.discard(100)                  # no error if missing\ntry:\n    s.remove(100)               # KeyError if missing\nexcept KeyError:\n    print(\"remove -> KeyError\")\na, b = {1, 2, 3, 4}, {3, 4, 5}\nprint(a | b, a & b, a - b, a ^ b)\nprint({1, 2} <= a, a.isdisjoint({7}))\nprint(sorted(set([3, 1, 3, 2, 1])))          # dedupe, then sort\nprint(sorted(set(\"mississippi\")))\n\ndef has_dup(nums):                           # contains-duplicate in O(n)\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        seen.add(x)\n    return False\nprint(has_dup([1, 2, 3, 1]), has_dup([1, 2, 3]))\n\ndef longest_consecutive(nums):               # only count from sequence STARTS\n    s, best = set(nums), 0\n    for x in s:\n        if x - 1 not in s:\n            y = x\n            while y + 1 in s:\n                y += 1\n            best = max(best, y - x + 1)\n    return best\nprint(longest_consecutive([100, 4, 200, 1, 3, 2]))",
+    "output": "remove -> KeyError\n{1, 2, 3, 4, 5} {3, 4} {1, 2} {1, 2, 5}\nTrue True\n[1, 2, 3]\n['i', 'm', 'p', 's']\nTrue False\n4",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-4", "sectionTitle": "6.4 set: membership and set algebra", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-5",
+    "lessonId": "ch6-5",
+    "chapterId": "ch6",
+    "title": "defaultdict Grouping, Adjacency Lists & Ghost Key Gotcha (Section 6.5)",
+    "code": "from collections import defaultdict\n\ngroups = defaultdict(list)                   # group anagrams\nfor w in [\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]:\n    groups[\"\" .join(sorted(w))].append(w)\nprint(list(groups.values()))\n\nedges = [(1, 2), (1, 3), (2, 4)]             # adjacency list\ngraph = defaultdict(list)\nfor u, v in edges:\n    graph[u].append(v)\n    graph[v].append(u)                       # undirected\nprint(dict(graph))\n\ncount = defaultdict(int)\nfor x in [1, 1, 2]:\n    count[x] += 1\nprint(dict(count))\nseen_by = defaultdict(set)\nseen_by[\"a\"].add(1)\nprint(dict(seen_by))\n\nd = defaultdict(int)                         # Gotcha: READING a key creates it\n_ = d[\"ghost\"]\nprint(dict(d), \"ghost\" in d)\nprint(d.get(\"nobody\"), \"nobody\" in d)        # .get never creates",
+    "output": "[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]\n{1: [2, 3], 2: [1, 4], 3: [1], 4: [2]}\n{1: 2, 2: 1}\n{'a': {1}}\n{'ghost': 0} True\nNone False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-5", "sectionTitle": "6.5 defaultdict: auto-initialized values", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-6",
+    "lessonId": "ch6-6",
+    "chapterId": "ch6",
+    "title": "Counter Operations, Top-K & Ransom Note (Section 6.6)",
+    "code": "from collections import Counter\nc = Counter(\"abracadabra\")\nprint(c)\nprint(c.most_common(2), c[\"a\"], c[\"zzz\"])    # missing -> 0, not KeyError\nc.update(\"aa\")\nprint(c[\"a\"])\nc2 = Counter(\"abc\")\nprint(c - c2)                                # keeps positive counts only\nprint(sorted((c & c2).elements()))           # & = min of counts\nprint(Counter([1, 1, 2]) == Counter([2, 1, 1]))\nprint(sum(c.values()), len(c))\n\ndef top_k(nums, k):\n    return [x for x, _ in Counter(nums).most_common(k)]\nprint(top_k([1, 1, 1, 2, 2, 3], 2))\n\ndef can_construct(note, magazine):           # ransom note\n    return not (Counter(note) - Counter(magazine))\nprint(can_construct(\"aab\", \"baa\"), can_construct(\"aab\", \"ab\"))",
+    "output": "Counter({'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1})\n[('a', 5), ('b', 2)] 5 0\n7\nCounter({'a': 6, 'r': 2, 'b': 1, 'd': 1})\n['a', 'b', 'c']\nTrue\n13 5\n[1, 2]\nTrue False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-6", "sectionTitle": "6.6 Counter: counting made trivial", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-7a",
+    "lessonId": "ch6-7",
+    "chapterId": "ch6",
+    "title": "deque Basics, Rotation, and Maxlen Window (Section 6.7)",
+    "code": "from collections import deque\ndq = deque([1, 2, 3])\ndq.append(4)               # right end, O(1)\ndq.appendleft(0)           # left end, O(1)\nprint(dq)\nprint(dq.pop(), dq.popleft())\nprint(dq, dq[0], dq[-1], len(dq))\ndq.rotate(1)               # rotate right by 1\nprint(dq)\ndq.extend([7, 8])\ndq.extendleft([9])         # note: extendleft reverses what you add\nprint(dq)\nwindow = deque(maxlen=3)   # keeps only the last 3 items\nfor x in range(6):\n    window.append(x)\nprint(window)\nprint(list(dq)[1:3])       # deques do not slice; convert to list first",
+    "output": "deque([0, 1, 2, 3, 4])\n4 0\ndeque([1, 2, 3]) 1 3 3\ndeque([3, 1, 2])\ndeque([9, 3, 1, 2, 7, 8])\ndeque([3, 4, 5], maxlen=3)\n[3, 1]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-7", "sectionTitle": "6.7 deque: queues, BFS and sliding windows", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-7b",
+    "lessonId": "ch6-7",
+    "chapterId": "ch6",
+    "title": "Breadth-First Search on a Grid (Section 6.7)",
+    "code": "from collections import deque\n\ndef shortest_path(grid, start, goal):\n    \"\"\"Fewest steps through '.' cells ('#' = wall); -1 if unreachable.\"\"\"\n    rows, cols = len(grid), len(grid[0])\n    queue = deque([(start[0], start[1], 0)])\n    seen = {start}\n    while queue:\n        r, c, dist = queue.popleft()\n        if (r, c) == goal:\n            return dist\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if not (0 <= nr < rows and 0 <= nc < cols):\n                continue\n            if grid[nr][nc] == \"#\" or (nr, nc) in seen:\n                continue\n            seen.add((nr, nc))               # mark when PUSHING in BFS\n            queue.append((nr, nc, dist + 1))\n    return -1\n\nmaze = [\"..#.\",\n        \"..#.\",\n        \"....\",\n        \"#.#.\"]\nprint(shortest_path(maze, (0, 0), (0, 3)))\nprint(shortest_path(maze, (0, 0), (3, 3)))\nwalled = [\"..#.\", \"..#.\", \"..#.\", \"..#.\"]\nprint(shortest_path(walled, (0, 0), (0, 3)))",
+    "output": "7\n6\n-1",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-7", "sectionTitle": "6.7 deque: queues, BFS and sliding windows", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-7c",
+    "lessonId": "ch6-7",
+    "chapterId": "ch6",
+    "title": "Monotonic Deque: Sliding Window Maximum (Section 6.7)",
+    "code": "from collections import deque\n\ndef sliding_window_max(nums, k):\n    dq, out = deque(), []                 # dq holds INDICES; values decreasing\n    for i, x in enumerate(nums):\n        while dq and nums[dq[-1]] <= x:   # smaller values can never be a max\n            dq.pop()\n        dq.append(i)\n        if dq[0] <= i - k:                # front index slid out of the window\n            dq.popleft()\n        if i >= k - 1:\n            out.append(nums[dq[0]])\n    return out\nprint(sliding_window_max([1, 3, -1, -3, 5, 3, 6, 7], 3))",
+    "output": "[3, 3, 5, 5, 6, 7]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-7", "sectionTitle": "6.7 deque: queues, BFS and sliding windows", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-8a",
+    "lessonId": "ch6-8",
+    "chapterId": "ch6",
+    "title": "heapq Operations & Negative Max-Heap (Section 6.8)",
+    "code": "import heapq\nh = []\nfor x in [5, 1, 8, 3, 2]:\n    heapq.heappush(h, x)\nprint(h[0])                                         # peek the min in O(1)\nprint([heapq.heappop(h) for _ in range(len(h))])    # ascending order\n\nnums = [9, 4, 7, 1]\nheapq.heapify(nums)                    # O(n), in place\nprint(nums[0], heapq.nsmallest(2, nums), heapq.nlargest(2, nums))\nprint(heapq.heappushpop(nums, 0))      # push then pop: returns 0 here\nprint(heapq.heapreplace(nums, 10))     # pop then push: returns the old min\n\nmh = []                                # MAX-heap: store negatives\nfor x in [5, 1, 8]:\n    heapq.heappush(mh, -x)\nprint(-heapq.heappop(mh))\n\ntasks = []                             # tuples compare element by element\nheapq.heappush(tasks, (2, \"write code\"))\nheapq.heappush(tasks, (1, \"read problem\"))\nheapq.heappush(tasks, (2, \"test\"))\nwhile tasks:\n    print(heapq.heappop(tasks), end=\"  \")\nprint()\nwords = [\"bb\", \"a\", \"ccc\"]\nprint(heapq.nlargest(2, words, key=len))",
+    "output": "1\n[1, 2, 3, 5, 8]\n1 [1, 4] [9, 7]\n0\n1\n8\n(1, 'read problem')  (2, 'test')  (2, 'write code')  \n['ccc', 'bb']",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-8", "sectionTitle": "6.8 heapq: priority queues", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-8b",
+    "lessonId": "ch6-8",
+    "chapterId": "ch6",
+    "title": "Heap Tie-Comparison Trap & Counter Fix (Section 6.8)",
+    "code": "import heapq\nimport itertools\n\nclass Node:\n    def __init__(self, val):\n        self.val = val\n\na, b = Node(1), Node(2)\nh = []\nheapq.heappush(h, (5, a))\ntry:\n    heapq.heappush(h, (5, b))      # tie on 5 -> Python compares Node < Node\nexcept TypeError as e:\n    print(\"TypeError:\", e)\n\ncounter = itertools.count()      # Fix 1: a unique tie-breaker before the object\nh = []\nheapq.heappush(h, (5, next(counter), a))\nheapq.heappush(h, (5, next(counter), b))\nprint(heapq.heappop(h)[2].val)",
+    "output": "TypeError: '<' not supported between instances of 'Node' and 'Node'\n1",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-8", "sectionTitle": "6.8 heapq: priority queues", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-8c",
+    "lessonId": "ch6-8",
+    "chapterId": "ch6",
+    "title": "Heap Patterns: Kth Largest, K Closest, Merge K, MedianFinder (Section 6.8)",
+    "code": "import heapq\n\ndef kth_largest(nums, k):\n    \"\"\"Keep a MIN-heap of the k largest values seen; its root is the answer.\"\"\"\n    h = []\n    for x in nums:\n        heapq.heappush(h, x)\n        if len(h) > k:\n            heapq.heappop(h)\n    return h[0]\nprint(kth_largest([3, 2, 1, 5, 6, 4], 2))\n\ndef k_closest(points, k):\n    h = []                                       # max-heap by negative distance\n    for x, y in points:\n        heapq.heappush(h, (-(x * x + y * y), x, y))\n        if len(h) > k:\n            heapq.heappop(h)\n    return [[x, y] for _, x, y in h]\nprint(sorted(k_closest([[1, 3], [-2, 2], [5, 8], [0, 1]], 2)))\n\ndef merge_k_sorted(lists):\n    h = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]\n    heapq.heapify(h)\n    out = []\n    while h:\n        val, i, j = heapq.heappop(h)\n        out.append(val)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(h, (lists[i][j + 1], i, j + 1))\n    return out\nprint(merge_k_sorted([[1, 4, 5], [1, 3, 4], [2, 6]]))\nprint(list(heapq.merge([1, 4], [2, 3], [0])))\n\nclass MedianFinder:\n    def __init__(self):\n        self.small = []      # max-heap (negated) of the lower half\n        self.large = []      # min-heap of the upper half\n    def add(self, x):\n        heapq.heappush(self.small, -x)\n        heapq.heappush(self.large, -heapq.heappop(self.small))\n        if len(self.large) > len(self.small):\n            heapq.heappush(self.small, -heapq.heappop(self.large))\n    def median(self):\n        if len(self.small) > len(self.large):\n            return -self.small[0]\n        return (-self.small[0] + self.large[0]) / 2\n\nmf = MedianFinder()\nfor x in [5, 2, 8, 1]:\n    mf.add(x)\n    print(mf.median(), end=\" \")\nprint()",
+    "output": "5\n[[-2, 2], [0, 1]]\n[1, 1, 2, 3, 4, 4, 5, 6]\n[0, 1, 2, 3, 4]\n5 3.5 5 3.5 ",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-8", "sectionTitle": "6.8 heapq: priority queues", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-8d",
+    "lessonId": "ch6-8",
+    "chapterId": "ch6",
+    "title": "Dijkstra with Lazy Deletion (Section 6.8)",
+    "code": "import heapq\n\ndef dijkstra(graph, src):\n    \"\"\"graph: {node: [(neighbor, weight), ...]}. Returns shortest distances.\"\"\"\n    dist = {src: 0}\n    heap = [(0, src)]\n    while heap:\n        d, u = heapq.heappop(heap)\n        if d > dist.get(u, float(\"inf\")):\n            continue                              # stale entry (lazy deletion)\n        for v, w in graph.get(u, []):\n            nd = d + w\n            if nd < dist.get(v, float(\"inf\")):\n                dist[v] = nd\n                heapq.heappush(heap, (nd, v))\n    return dist\n\ng = {\"A\": [(\"B\", 4), (\"C\", 1)], \"C\": [(\"B\", 2), (\"D\", 7)], \"B\": [(\"D\", 1)]}\nprint(dijkstra(g, \"A\"))",
+    "output": "{'A': 0, 'B': 3, 'C': 1, 'D': 4}",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-8", "sectionTitle": "6.8 heapq: priority queues", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-9a",
+    "lessonId": "ch6-9",
+    "chapterId": "ch6",
+    "title": "bisect_left, bisect_right, insort, and floor (Section 6.9)",
+    "code": "import bisect\na = [1, 2, 4, 4, 4, 7, 9]\nprint(bisect.bisect_left(a, 4), bisect.bisect_right(a, 4))\nprint(bisect.bisect_left(a, 5), bisect.bisect_left(a, 100))   # insertion points\nprint(bisect.bisect_right(a, 4) - bisect.bisect_left(a, 4))   # how many 4s\n\ndef contains(a, x):\n    i = bisect.bisect_left(a, x)\n    return i < len(a) and a[i] == x\nprint(contains(a, 7), contains(a, 8))\n\nbisect.insort(a, 5)                  # keeps the list sorted; O(n) insert\nprint(a)\npeople = [(\"ann\", 20), (\"bob\", 25), (\"cy\", 31)]      # key= needs Python 3.10+\nprint(bisect.bisect_left(people, 25, key=lambda p: p[1]))\n\ndef floor(a, x):                     # largest element <= x\n    i = bisect.bisect_right(a, x)\n    return a[i - 1] if i else None\nprint(floor(a, 6), floor(a, 0))",
+    "output": "2 5\n5 7\n3\nTrue False\n[1, 2, 4, 4, 4, 5, 7, 9]\n1\n5 None",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-9", "sectionTitle": "6.9 bisect and binary search", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-9b",
+    "lessonId": "ch6-9",
+    "chapterId": "ch6",
+    "title": "Hand-Written Binary Search & Binary Search on Answer (Section 6.9)",
+    "code": "import math\n\ndef binary_search(a, target):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] == target:\n            return mid\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\ndef first_true(lo, hi, ok):\n    \"\"\"Smallest x in [lo, hi] with ok(x) True (ok: F...F T...T).\"\"\"\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\nprint(binary_search([1, 3, 5, 7, 9], 7), binary_search([1, 3, 5], 4))\nprint(first_true(0, 100, lambda x: x * x >= 50))\n\ndef min_eating_speed(piles, h):            # binary search on the ANSWER\n    def can_finish(k):\n        return sum(math.ceil(p / k) for p in piles) <= h\n    return first_true(1, max(piles), can_finish)\nprint(min_eating_speed([3, 6, 7, 11], 8))",
+    "output": "3 -1\n8\n4",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-9", "sectionTitle": "6.9 bisect and binary search", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-10",
+    "lessonId": "ch6-10",
+    "chapterId": "ch6",
+    "title": "itertools Toolkit (Section 6.10)",
+    "code": "from itertools import (permutations, combinations, product, accumulate,\n                       chain, groupby, zip_longest, islice, count,\n                       combinations_with_replacement, pairwise)\nprint(list(permutations([1, 2, 3], 2)))\nprint(list(combinations(\"abc\", 2)))\nprint(list(combinations_with_replacement([1, 2], 2)))\nprint(list(product([0, 1], repeat=2)), list(product(\"ab\", [1, 2])))\nprint(list(accumulate([1, 2, 3, 4])))                  # prefix sums\nprint(list(accumulate([3, 1, 4, 1, 5], max)))          # running max\nprefix = [0] + list(accumulate([2, 4, 6]))             # range-sum array\nprint(prefix, prefix[3] - prefix[1])                   # sum of a[1:3]\nprint(list(chain([1, 2], (3,), \"ab\")))\nprint([(k, len(list(g))) for k, g in groupby(\"aaabccdd\")])   # run lengths\nprint(list(zip_longest([1, 2, 3], [\"a\"], fillvalue=\"-\")))\nprint(list(islice(count(10, 5), 4)))\nprint(list(pairwise([1, 4, 9, 16])))                   # Python 3.10+",
+    "output": "[(1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)]\n[('a', 'b'), ('a', 'c'), ('b', 'c')]\n[(1, 1), (1, 2), (2, 2)]\n[(0, 0), (0, 1), (1, 0), (1, 1)] [('a', 1), ('a', 2), ('b', 1), ('b', 2)]\n[1, 3, 6, 10]\n[3, 3, 4, 4, 5]\n[0, 2, 6, 12] 10\n[1, 2, 3, 'a', 'b']\n[('a', 3), ('b', 1), ('c', 2), ('d', 2)]\n[(1, 'a'), (2, '-'), (3, '-')]\n[10, 15, 20, 25]\n[(1, 4), (4, 9), (9, 16)]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-10", "sectionTitle": "6.10 itertools: building blocks for iteration", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-11",
+    "lessonId": "ch6-11",
+    "chapterId": "ch6",
+    "title": "functools: reduce, partial, and lru_cache (Section 6.11)",
+    "code": "from functools import reduce, partial, lru_cache\nfrom math import gcd\n\nprint(reduce(lambda a, b: a * b, [1, 2, 3, 4]))\nprint(reduce(gcd, [12, 18, 24]))\npow2 = partial(pow, 2)                  # fix the first argument\nprint(pow2(10))\n\n@lru_cache(maxsize=None)\ndef paths(r, c):                        # grid paths, top-down DP\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\nprint(paths(10, 10), paths.cache_info().currsize)\n\ntry:                                    # cached functions need hashable args\n    @lru_cache(None)\n    def f(x):\n        return len(x)\n    f([1, 2])\nexcept TypeError as e:\n    print(\"TypeError:\", e)",
+    "output": "24\n6\n1024\n184756 120\nTypeError: unhashable type: 'list'",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-11", "sectionTitle": "6.11 functools: cache, reduce and friends", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-6-12",
+    "lessonId": "ch6-12",
+    "chapterId": "ch6",
+    "title": "OrderedDict: move_to_end and popitem (Section 6.12)",
+    "code": "from collections import OrderedDict\nod = OrderedDict()\nod[\"a\"], od[\"b\"], od[\"c\"] = 1, 2, 3\nod.move_to_end(\"a\")                 # most recently used -> the right end\nprint(list(od))\nprint(od.popitem(last=False))       # pop from the LEFT (oldest)\nprint(od.popitem())                 # pop from the RIGHT (newest)\nprint(next(iter(od)))",
+    "output": "['b', 'c', 'a']\n('b', 2)\n('a', 1)\nc",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-12", "sectionTitle": "6.12 OrderedDict and the \"recent use\" idea", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-1",
+    "lessonId": "ch7-1",
+    "chapterId": "ch7",
+    "title": "Class Attributes vs Instance Attributes, @staticmethod, @classmethod (Section 7.1)",
+    "code": "class Counter2:\n    step = 1                        # CLASS attribute: shared by all instances\n    def __init__(self, start=0):\n        self.value = start          # INSTANCE attribute: one per object\n    def inc(self):\n        self.value += self.step\n        return self                 # returning self allows chaining\n    def __repr__(self):\n        return f\"Counter2(value={self.value})\"\n    @staticmethod\n    def double(x):                  # no self: a plain function in the namespace\n        return 2 * x\n    @classmethod\n    def from_string(cls, s):        # alternative constructor\n        return cls(int(s))\n\nc = Counter2()\nprint(c.inc().inc(), Counter2.double(4), Counter2.from_string(\"7\"))\n\nclass Bad:\n    items = []                      # mutable CLASS attribute: shared by ALL\n    def add(self, x):\n        self.items.append(x)\na, b = Bad(), Bad()\na.add(1)\nprint(b.items)\n\nclass Good:\n    def __init__(self):\n        self.items = []             # one list per object\nx, y = Good(), Good()\nx.items.append(1)\nprint(y.items)",
+    "output": "Counter2(value=2) 8 Counter2(value=7)\n[1]\n[]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-1", "sectionTitle": "7.1 Class basics", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-2",
+    "lessonId": "ch7-2",
+    "chapterId": "ch7",
+    "title": "ListNode, TreeNode, and Local Test Helpers (Section 7.2)",
+    "code": "from collections import deque\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef build_list(values):\n    dummy = tail = ListNode()\n    for v in values:\n        tail.next = ListNode(v)\n        tail = tail.next\n    return dummy.next\n\ndef to_list(head):\n    out = []\n    while head:\n        out.append(head.val)\n        head = head.next\n    return out\n\ndef build_tree(level_order):\n    if not level_order or level_order[0] is None:\n        return None\n    root = TreeNode(level_order[0])\n    queue, i = deque([root]), 1\n    while queue and i < len(level_order):\n        node = queue.popleft()\n        if i < len(level_order) and level_order[i] is not None:\n            node.left = TreeNode(level_order[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(level_order) and level_order[i] is not None:\n            node.right = TreeNode(level_order[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef inorder(node):\n    if not node:\n        return []\n    return inorder(node.left) + [node.val] + inorder(node.right)\n\ndef reverse_list(head):\n    prev = None\n    while head:\n        nxt = head.next\n        head.next = prev\n        prev = head\n        head = nxt\n    return prev\n\nhead = build_list([1, 2, 3, 4])\nprint(to_list(head))\nprint(to_list(reverse_list(head)))\nroot = build_tree([4, 2, 6, 1, 3, 5, 7])\nprint(inorder(root))\nprint(inorder(build_tree([1, None, 2, 3])))",
+    "output": "[1, 2, 3, 4]\n[4, 3, 2, 1]\n[1, 2, 3, 4, 5, 6, 7]\n[1, 3, 2]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-2", "sectionTitle": "7.2 ListNode, TreeNode and testing locally", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-3",
+    "lessonId": "ch7-3",
+    "chapterId": "ch7",
+    "title": "Dunder Methods: Point and Matrix (Section 7.3)",
+    "code": "from functools import total_ordering\nimport heapq\n\n@total_ordering\nclass Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __repr__(self):              # shown by print(list_of_points), debuggers\n        return f\"Point({self.x}, {self.y})\"\n    def __eq__(self, other):         # needed for == and for set/dict lookups\n        return isinstance(other, Point) and (self.x, self.y) == (other.x, other.y)\n    def __hash__(self):           # MUST agree with __eq__ to live in sets/dicts\n        return hash((self.x, self.y))\n    def __lt__(self, other):         # needed for sort() and heapq\n        return (self.x, self.y) < (other.x, other.y)\n\np, q = Point(1, 2), Point(1, 2)\nprint(p == q, p is q, len({p, q}))\npts = [Point(3, 1), Point(1, 5), Point(1, 2)]\nprint(sorted(pts), max(pts), p <= Point(2, 0))\nheapq.heapify(pts)\nprint(heapq.heappop(pts))\n\nclass Matrix:\n    def __init__(self, rows):\n        self.rows = rows\n    def __len__(self):\n        return len(self.rows)\n    def __getitem__(self, idx):      # enables m[i] and iteration\n        return self.rows[idx]\n    def __contains__(self, v):\n        return any(v in row for row in self.rows)\n    def __iter__(self):\n        return iter(self.rows)\n    def __bool__(self):\n        return bool(self.rows)\n\nm = Matrix([[1, 2], [3, 4]])\nprint(len(m), m[1][0], 4 in m, [sum(r) for r in m], bool(Matrix([])))",
+    "output": "True False 1\n[Point(1, 2), Point(1, 5), Point(3, 1)] Point(3, 1) True\nPoint(1, 2)\n2 3 True [3, 7] False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-3", "sectionTitle": "7.3 Special (dunder) methods", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-4",
+    "lessonId": "ch7-4",
+    "chapterId": "ch7",
+    "title": "dataclass and namedtuple (Section 7.4)",
+    "code": "from dataclasses import dataclass, field\nfrom collections import namedtuple\nimport heapq\n\n@dataclass\nclass Interval:\n    start: int\n    end: int\n    def length(self):\n        return self.end - self.start\na = Interval(1, 4)\nprint(a, a.length(), a == Interval(1, 4))\n\n@dataclass(frozen=True)              # immutable AND hashable\nclass Cell:\n    r: int\n    c: int\nprint(Cell(0, 1) in {Cell(0, 1)})\n\n@dataclass(order=True)               # compares fields in order: heap friendly\nclass Job:\n    priority: int\n    name: str = field(compare=False)           # ignored when comparing\n    tags: list = field(default_factory=list, compare=False)\nh = []\nheapq.heappush(h, Job(2, \"b\"))\nheapq.heappush(h, Job(1, \"a\"))\nprint(heapq.heappop(h))\n\nP = namedtuple(\"P\", [\"x\", \"y\"])      # lightweight immutable record\npt = P(3, 4)\nprint(pt, pt.x, pt[1], pt._replace(x=0))\nx, y = pt\nprint(x + y)",
+    "output": "Interval(start=1, end=4) 3 True\nTrue\nJob(priority=1, name='a', tags=[])\nP(x=3, y=4) 3 4 P(x=0, y=4)\n7",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-4", "sectionTitle": "7.4 dataclass and namedtuple: records without boilerplate", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-5",
+    "lessonId": "ch7-5",
+    "chapterId": "ch7",
+    "title": "Properties with @property and Setter Validation (Section 7.5)",
+    "code": "class Temperature:\n    def __init__(self, celsius):\n        self._c = celsius\n    @property\n    def fahrenheit(self):            # read like an attribute: t.fahrenheit\n        return self._c * 9 / 5 + 32\n    @property\n    def celsius(self):\n        return self._c\n    @celsius.setter\n    def celsius(self, value):\n        if value < -273.15:\n            raise ValueError(\"below absolute zero\")\n        self._c = value\n\nt = Temperature(100)\nprint(t.fahrenheit)\nt.celsius = 0\nprint(t.fahrenheit)\ntry:\n    t.celsius = -500\nexcept ValueError as e:\n    print(\"ValueError:\", e)",
+    "output": "212.0\n32.0\nValueError: below absolute zero",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-5", "sectionTitle": "7.5 Properties", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-6",
+    "lessonId": "ch7-6",
+    "chapterId": "ch7",
+    "title": "Iterators, Generators, yield from, and PeekingIterator (Section 7.6)",
+    "code": "from itertools import islice\n\nclass Countdown:\n    \"\"\"Class-based iterator: needs __iter__ and __next__.\"\"\"\n    def __init__(self, n):\n        self.n = n\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\nprint(list(Countdown(3)))\n\ndef countdown(n):                      # the same thing as a generator\n    while n > 0:\n        yield n\n        n -= 1\nprint(list(countdown(3)))\n\ng = countdown(2)\nprint(next(g), next(g), next(g, \"done\"))\n\ndef fib():                             # infinite generator: lazy, O(1) memory\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\nprint(list(islice(fib(), 10)))\n\nclass TreeNode:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef inorder(node):                     # yield from: delegate to a sub-generator\n    if node:\n        yield from inorder(node.left)\n        yield node.val\n        yield from inorder(node.right)\ntree = TreeNode(2, TreeNode(1), TreeNode(3))\nprint(list(inorder(tree)))\n\ndef flatten(x):                       # flatten arbitrarily nested lists, lazily\n    for item in x:\n        if isinstance(item, list):\n            yield from flatten(item)\n        else:\n            yield item\nprint(list(flatten([1, [2, [3, 4]], 5])))\n\nclass PeekingIterator:\n    \"\"\"LeetCode-style: peek() looks at the next value without consuming it.\"\"\"\n    def __init__(self, iterator):\n        self.it = iterator\n        self._has_next, self._next = True, None\n        self._advance()\n    def _advance(self):\n        try:\n            self._next = next(self.it)\n        except StopIteration:\n            self._has_next = False\n    def peek(self):\n        return self._next\n    def next(self):\n        val = self._next\n        self._advance()\n        return val\n    def hasNext(self):\n        return self._has_next\n\npi = PeekingIterator(iter([1, 2, 3]))\nprint(pi.next(), pi.peek(), pi.next(), pi.next(), pi.hasNext())",
+    "output": "[3, 2, 1]\n[3, 2, 1]\n2 1 done\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n[1, 2, 3]\n[1, 2, 3, 4, 5]\n1 2 2 3 False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-6", "sectionTitle": "7.6 Iterators and generators", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-7-minstack",
+    "lessonId": "ch7-7",
+    "chapterId": "ch7",
+    "title": "Design Class 1: MinStack (Section 7.7)",
+    "code": "class MinStack:\n    def __init__(self):\n        self.stack = []                 # stores (value, min_so_far)\n    def push(self, val):\n        cur_min = min(val, self.stack[-1][1]) if self.stack else val\n        self.stack.append((val, cur_min))\n    def pop(self):\n        self.stack.pop()\n    def top(self):\n        return self.stack[-1][0]\n    def get_min(self):\n        return self.stack[-1][1]\n\ns = MinStack()\nfor v in (2, 5, 1, 4):\n    s.push(v)\nprint(s.get_min(), end=\" \")\ns.pop()\nprint(s.get_min(), end=\" \")\ns.pop()\nprint(s.get_min(), s.top())",
+    "output": "1 1 2 5",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-7", "sectionTitle": "7.7 Design classes you must be able to write", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-7-trie",
+    "lessonId": "ch7-7",
+    "chapterId": "ch7",
+    "title": "Design Class 2: Trie (Section 7.7)",
+    "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.end = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.end = True\n    def _walk(self, s):\n        node = self.root\n        for ch in s:\n            if ch not in node.children:\n                return None\n            node = node.children[ch]\n        return node\n    def search(self, word):\n        node = self._walk(word)\n        return node is not None and node.end\n    def starts_with(self, prefix):\n        return self._walk(prefix) is not None\n\nt = Trie()\nfor w in (\"apple\", \"app\", \"bat\"):\n    t.insert(w)\nprint(t.search(\"app\"), t.search(\"ap\"), t.starts_with(\"ap\"), t.starts_with(\"c\"))",
+    "output": "True False True False",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-7", "sectionTitle": "7.7 Design classes you must be able to write", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-7-unionfind",
+    "lessonId": "ch7-7",
+    "chapterId": "ch7",
+    "title": "Design Class 3: Union-Find (Section 7.7)",
+    "code": "class UnionFind:\n    def __init__(self, n):\n        self.parent = list(range(n))\n        self.size = [1] * n\n        self.components = n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]   # path halving\n            x = self.parent[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False                  # already connected\n        if self.size[ra] < self.size[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra          # attach the smaller tree under the larger\n        self.size[ra] += self.size[rb]\n        self.components -= 1\n        return True\n    def connected(self, a, b):\n        return self.find(a) == self.find(b)\n\nuf = UnionFind(6)\nprint(uf.union(0, 1), uf.union(1, 2), uf.union(0, 2))\nprint(uf.connected(0, 2), uf.connected(0, 5), uf.components)\nedges = [(0, 1), (1, 2), (2, 3), (3, 1)]      # cycle detection: the edge that\nuf2 = UnionFind(4)                            # fails to union closes a cycle\nprint([e for e in edges if not uf2.union(*e)])",
+    "output": "True True False\nTrue False 4\n[(3, 1)]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-7", "sectionTitle": "7.7 Design classes you must be able to write", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-7-lru",
+    "lessonId": "ch7-7",
+    "chapterId": "ch7",
+    "title": "Design Class 4: LRU Cache (OrderedDict & Doubly Linked List) (Section 7.7)",
+    "code": "from collections import OrderedDict\n\nclass LRUCacheSimple:\n    \"\"\"Short OrderedDict version (interviewers often want the linked list).\"\"\"\n    def __init__(self, capacity):\n        self.cap, self.od = capacity, OrderedDict()\n    def get(self, key):\n        if key not in self.od:\n            return -1\n        self.od.move_to_end(key)\n        return self.od[key]\n    def put(self, key, value):\n        if key in self.od:\n            self.od.move_to_end(key)\n        self.od[key] = value\n        if len(self.od) > self.cap:\n            self.od.popitem(last=False)\n\nclass Node:\n    def __init__(self, key=0, val=0):\n        self.key, self.val = key, val\n        self.prev = self.next = None\n\nclass LRUCache:\n    \"\"\"Hash map + doubly linked list: O(1) get and put.\"\"\"\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.map = {}\n        self.head, self.tail = Node(), Node()      # dummy sentinels\n        self.head.next, self.tail.prev = self.tail, self.head\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n    def _add_front(self, node):                 # right after head = most recent\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n    def get(self, key):\n        if key not in self.map:\n            return -1\n        node = self.map[key]\n        self._remove(node)\n        self._add_front(node)\n        return node.val\n    def put(self, key, value):\n        if key in self.map:\n            self._remove(self.map[key])\n        node = Node(key, value)\n        self.map[key] = node\n        self._add_front(node)\n        if len(self.map) > self.cap:\n            lru = self.tail.prev                 # least recent sits before tail\n            self._remove(lru)\n            del self.map[lru.key]\n\ndef run(Cache):\n    c = Cache(2)\n    c.put(1, 1)\n    c.put(2, 2)\n    out = [c.get(1)]\n    c.put(3, 3)                # evicts key 2\n    out.append(c.get(2))\n    c.put(4, 4)                # evicts key 1\n    out += [c.get(1), c.get(3), c.get(4)]\n    return out\nprint(run(LRUCacheSimple), run(LRUCache))",
+    "output": "[1, -1, -1, 3, 4] [1, -1, -1, 3, 4]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-7", "sectionTitle": "7.7 Design classes you must be able to write", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-7-timemap",
+    "lessonId": "ch7-7",
+    "chapterId": "ch7",
+    "title": "Design Class 5: TimeMap (Section 7.7)",
+    "code": "import bisect\nfrom collections import defaultdict\n\nclass TimeMap:\n    def __init__(self):\n        self.times = defaultdict(list)     # key -> increasing timestamps\n        self.vals = defaultdict(list)      # key -> values aligned with times\n    def set(self, key, value, timestamp):\n        self.times[key].append(timestamp)  # timestamps arrive increasing\n        self.vals[key].append(value)\n    def get(self, key, timestamp):\n        ts = self.times.get(key)           # .get: do not create empty entries\n        if not ts:\n            return \"\"\n        i = bisect.bisect_right(ts, timestamp)\n        return self.vals[key][i - 1] if i else \"\"\n\ntm = TimeMap()\ntm.set(\"love\", \"high\", 10)\ntm.set(\"love\", \"low\", 20)\nprint([tm.get(\"love\", t) for t in (5, 10, 15, 20, 25)])",
+    "output": "['', 'high', 'high', 'low', 'low']",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-7", "sectionTitle": "7.7 Design classes you must be able to write", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-7-randset",
+    "lessonId": "ch7-7",
+    "chapterId": "ch7",
+    "title": "Design Class 6: RandomizedSet (Section 7.7)",
+    "code": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.items, self.pos = [], {}          # list + (value -> index)\n    def insert(self, val):\n        if val in self.pos:\n            return False\n        self.pos[val] = len(self.items)\n        self.items.append(val)\n        return True\n    def remove(self, val):\n        if val not in self.pos:\n            return False\n        i, last = self.pos[val], self.items[-1]\n        self.items[i] = last                   # overwrite with the last element\n        self.pos[last] = i\n        self.items.pop()                       # O(1) removal from the end\n        del self.pos[val]\n        return True\n    def get_random(self):\n        return random.choice(self.items)\n\nrs = RandomizedSet()\nprint(rs.insert(1), rs.insert(2), rs.insert(1), rs.remove(1), rs.remove(9))\nprint(rs.get_random(), rs.items, rs.pos)",
+    "output": "True True False True False\n2 [2] {2: 0}",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-7", "sectionTitle": "7.7 Design classes you must be able to write", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-7-8",
+    "lessonId": "ch7-8",
+    "chapterId": "ch7",
+    "title": "Inheritance, Abstract Base Classes & Polymorphism (Section 7.8)",
+    "code": "from abc import ABC, abstractmethod\n\nclass Cache(ABC):\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.data = {}\n    @abstractmethod\n    def _evict(self):\n        \"\"\"Choose a key to drop when the cache is full.\"\"\"\n    def put(self, key, value):\n        if key not in self.data and len(self.data) >= self.capacity:\n            del self.data[self._evict()]\n        self.data[key] = value\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.data})\"\n\nclass FIFOCache(Cache):\n    def _evict(self):\n        return next(iter(self.data))            # the oldest inserted key\n\nclass MaxKeyCache(Cache):\n    def _evict(self):\n        return max(self.data)                 # a silly rule: shows polymorphism\n\nfor cls in (FIFOCache, MaxKeyCache):\n    c = cls(2)\n    for k in (1, 2, 3):\n        c.put(k, str(k))\n    print(c)\ntry:\n    Cache(1)\nexcept TypeError as e:\n    print(\"TypeError:\", e)\n\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def __init__(self, name, tricks):\n        super().__init__(name)                  # reuse the parent's setup\n        self.tricks = tricks\n    def speak(self):                            # override\n        return f\"{self.name}: woof\"\n\nprint(Dog(\"Rex\", [\"sit\"]).speak(), isinstance(Dog(\"a\", []), Animal))",
+    "output": "FIFOCache({2: '2', 3: '3'})\nMaxKeyCache({1: '1', 3: '3'})\nTypeError: Can't instantiate abstract class Cache without an implementation for abstract method '_evict'\nRex: woof True",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 7, "chapterTitle": "Object-Oriented Python for Interviews", "sectionId": "ch7-8", "sectionTitle": "7.8 Inheritance, abstract classes and polymorphism", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-8-1",
+    "lessonId": "ch8-1",
+    "chapterId": "ch8",
+    "title": "Type Hints & Optional (Section 8.1)",
+    "code": "from typing import List, Optional, Dict\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        if root is None:\n            return 0\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))\n\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        seen: Dict[int, int] = {}\n        for i, x in enumerate(nums):\n            if target - x in seen:\n                return [seen[target - x], i]\n            seen[x] = i\n        return []\n\n    def pairs(self, nums: list[int]) -> list[tuple[int, int]]:   # 3.9+ style\n        return [(a, b) for a in nums for b in nums if a < b]\n\nsol = Solution()\nprint(sol.maxDepth(TreeNode(1, TreeNode(2), None)), sol.twoSum([3, 3], 6))\nprint(sol.pairs([1, 2, 3]))\nx: int = \"hello\"           # hints are NOT enforced at runtime\nprint(x)",
+    "output": "2 [0, 1]\n[(1, 2), (1, 3), (2, 3)]\nhello",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 8, "chapterTitle": "Everything Else You Need (\"etc.\")", "sectionId": "ch8-1", "sectionTitle": "8.1 Type hints", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-8-2",
+    "lessonId": "ch8-2",
+    "chapterId": "ch8",
+    "title": "Exceptions: try/except/else/finally & Custom Exceptions (Section 8.2)",
+    "code": "def parse(s):\n    try:\n        n = int(s)\n    except ValueError:\n        print(f\"  bad number: {s!r}\")\n        return None\n    else:                      # runs only if no exception happened\n        return n * 2\n    finally:                   # ALWAYS runs\n        print(f\"  finished parsing {s!r}\")\nprint(parse(\"21\"))\nprint(parse(\"x1\"))\n\nclass EmptyStackError(Exception):\n    pass\n\nclass Stack:\n    def __init__(self):\n        self.items = []\n    def pop(self):\n        if not self.items:\n            raise EmptyStackError(\"pop from empty stack\")\n        return self.items.pop()\n\ntry:\n    Stack().pop()\nexcept EmptyStackError as e:\n    print(\"caught:\", e)\n\nbad_calls = [lambda: [][0], lambda: {}[\"k\"], lambda: int(\"z\"),\n             lambda: 1 / 0, lambda: None + 1, lambda: \"a\" + 1]\nfor bad in bad_calls:\n    try:\n        bad()\n    except Exception as e:\n        print(type(e).__name__, \"->\", e)\nassert sum([1, 2]) == 3, \"sanity check\"      # cheap invariant check",
+    "output": "  finished parsing '21'\n42\n  bad number: 'x1'\n  finished parsing 'x1'\nNone\ncaught: pop from empty stack\nIndexError -> list index out of range\nKeyError -> 'k'\nValueError -> invalid literal for int() with base 10: 'z'\nZeroDivisionError -> division by zero\nTypeError -> unsupported operand type(s) for +: 'NoneType' and 'int'\nTypeError -> can only concatenate str (not \"int\") to str",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 8, "chapterTitle": "Everything Else You Need (\"etc.\")", "sectionId": "ch8-2", "sectionTitle": "8.2 Exceptions", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-8-3",
+    "lessonId": "ch8-3",
+    "chapterId": "ch8",
+    "title": "Fast Input and Output with sys.stdin (Section 8.3)",
+    "code": "import io\nimport sys\n\nsys.stdin = io.StringIO(\"3\\n1 2 3\\nhello world\\n2 2\\n1 2\\n3 4\\n\")  # fake input\ninput = sys.stdin.readline          # much faster than input() on big inputs\n\nn = int(input())\narr = list(map(int, input().split()))\ntext = input().strip()\nr, c = map(int, input().split())\nmatrix = [list(map(int, input().split())) for _ in range(r)]\nprint(n, arr, text, matrix)\n\nprint(*arr)                         # space-separated\nprint(\"\\n\".join(map(str, arr)))     # one per line, a single write\nprint(sum(arr))\n\nsys.stdin = io.StringIO(\"3\\n1 2 3\\n\")      # read EVERYTHING at once instead\ndata = sys.stdin.read().split()\nn = int(data[0])\narr = list(map(int, data[1:1 + n]))\nprint(n, arr)",
+    "output": "3 [1, 2, 3] hello world [[1, 2], [3, 4]]\n1 2 3\n1\n2\n3\n6\n3 [1, 2, 3]",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 8, "chapterTitle": "Everything Else You Need (\"etc.\")", "sectionId": "ch8-3", "sectionTitle": "8.3 Input and output for contest sites (CodeChef, Codeforces)", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-8-4",
+    "lessonId": "ch8-4",
+    "chapterId": "ch8",
+    "title": "Debugging and 6-Line Test Harness (Section 8.4)",
+    "code": "x, items = 7, [3, 1, 2]\nprint(f\"{x=} {items=}\")                 # prints the names AND the values\n\ndef risky(nums):\n    assert nums, \"nums must be non-empty\"\n    return max(nums)\nprint(risky([1, 2]))\n# breakpoint()   # uncomment to enter the pdb debugger: n, s, c, p var, q\n\ndef check(fn, cases):                   # a 6-line test harness\n    for args, expected in cases:\n        got = fn(*args)\n        ok = got == expected\n        print(\"ok  \" if ok else \"FAIL\", args, \"->\", got,\n              \"\" if ok else f\"(expected {expected})\")\ncheck(lambda a, b: a + b, [((1, 2), 3), ((0, 0), 0), ((2, 2), 5)])",
+    "output": "x=7 items=[3, 1, 2]\n2\nok   (1, 2) -> 3 \nok   (0, 0) -> 0 \nFAIL (2, 2) -> 4 (expected 5)",
+    "isOriginal": true,
+    "sourceRef": { "chapterNumber": 8, "chapterTitle": "Everything Else You Need (\"etc.\")", "sectionId": "ch8-4", "sectionTitle": "8.4 Debugging and testing habits", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-8-5",
+    "lessonId": "ch8-5",
+    "chapterId": "ch8",
+    "title": "Measuring Performance: list.pop(0) vs deque.popleft & in list vs in set (Section 8.5)",
+    "code": "import time\nfrom collections import deque\n\nN = 30000\na = list(range(N))\nt = time.perf_counter()\nwhile a:\n    a.pop(0)                  # O(n) each -> O(n^2) total\nt_list = time.perf_counter() - t\n\nd = deque(range(N))\nt = time.perf_counter()\nwhile d:\n    d.popleft()               # O(1) each\nt_deque = time.perf_counter() - t\n\nbig = list(range(N))\nt = time.perf_counter()\nhits = sum(1 for x in range(2000) if x in big)       # list membership: O(n)\nt_in_list = time.perf_counter() - t\nbig_set = set(big)\nt = time.perf_counter()\nhits = sum(1 for x in range(2000) if x in big_set)   # set membership: O(1)\nt_in_set = time.perf_counter() - t\n\nprint(f\"list.pop(0) x{N}: {t_list:.4f}s   deque.popleft x{N}: {t_deque:.4f}s\")\nprint(f\"'in list' x2000: {t_in_list:.4f}s   'in set' x2000: {t_in_set:.6f}s\")",
+    "output": "list.pop(0) x30000: 0.0760s   deque.popleft x30000: 0.0011s\n'in list' x2000: 0.0124s   'in set' x2000: 0.000088s",
+    "isOriginal": true,
+    "notes": "Timing outputs vary by machine; the relative gap between O(n^2) and O(n) / O(1) is the point.",
+    "sourceRef": { "chapterNumber": 8, "chapterTitle": "Everything Else You Need (\"etc.\")", "sectionId": "ch8-5", "sectionTitle": "8.5 Measuring performance", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "ex-8-6",
+    "lessonId": "ch8-6",
+    "chapterId": "ch8",
+    "title": "Standard Interview Imports Header (Section 8.6)",
+    "code": "import sys\nimport math\nimport heapq\nimport bisect\nimport itertools\nfrom collections import deque, defaultdict, Counter, OrderedDict\nfrom functools import cache, lru_cache, cmp_to_key, reduce\nfrom typing import List, Optional\n\nINF = float(\"inf\")\nMOD = 10**9 + 7\nDIRS4 = [(1, 0), (-1, 0), (0, 1), (0, -1)]\nprint(INF, MOD, len(DIRS4))",
+    "output": "inf 1000000007 4",
+    "isOriginal": true,
+    "notes": "Print line added at end so running in playground produces visible output.",
+    "sourceRef": { "chapterNumber": 8, "chapterTitle": "Everything Else You Need (\"etc.\")", "sectionId": "ch8-6", "sectionTitle": "8.6 A standard imports header", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  }
+]

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "chk-01",
+    "group": "Core language",
+    "text": "Explain aliasing, shallow vs deep copy; fix the grid-of-zeros trap without looking",
+    "relatedChapterId": "ch1",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-02",
+    "group": "Core language",
+    "text": "Predict // and % results for negative numbers; write circular indexing",
+    "relatedChapterId": "ch2",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-03",
+    "group": "Core language",
+    "text": "Use tuple and frozenset keys; explain hashability in one sentence",
+    "relatedChapterId": "ch1",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-04",
+    "group": "Core language",
+    "text": "Sort by several keys, including mixed ascending and descending; use cmp_to_key",
+    "relatedChapterId": "ch4",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-05",
+    "group": "Core language",
+    "text": "Write a nested DFS helper with nonlocal; explain late binding",
+    "relatedChapterId": "ch5",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-06",
+    "group": "Core language",
+    "text": "Convert a recursion into an explicit stack; add @cache to a recursion",
+    "relatedChapterId": "ch5",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-07",
+    "group": "Collections and standard library",
+    "text": "Group with defaultdict(list); count with Counter; use most_common",
+    "relatedChapterId": "ch6",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-08",
+    "group": "Collections and standard library",
+    "text": "BFS on a grid with deque, marking visited when pushing",
+    "relatedChapterId": "ch6",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-09",
+    "group": "Collections and standard library",
+    "text": "Sliding window maximum with a monotonic deque",
+    "relatedChapterId": "ch6",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-10",
+    "group": "Collections and standard library",
+    "text": "Heap toolkit: max-heap with negatives, tuple tie-breaker, kth largest, merge k sorted lists, median finder",
+    "relatedChapterId": "ch6",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-11",
+    "group": "Collections and standard library",
+    "text": "Dijkstra with lazy deletion",
+    "relatedChapterId": "ch6",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-12",
+    "group": "Collections and standard library",
+    "text": "bisect_left / bisect_right; hand-written binary search; binary search on the answer",
+    "relatedChapterId": "ch6",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-13",
+    "group": "Collections and standard library",
+    "text": "itertools: permutations, combinations, product, accumulate, groupby (and when not to use them)",
+    "relatedChapterId": "ch6",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-14",
+    "group": "Object-oriented Python",
+    "text": "ListNode and TreeNode plus build and print helpers; reverse a linked list",
+    "relatedChapterId": "ch7",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-15",
+    "group": "Object-oriented Python",
+    "text": "A class with __repr__, __eq__, __hash__ and __lt__ that works in a set and a heap",
+    "relatedChapterId": "ch7",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-16",
+    "group": "Object-oriented Python",
+    "text": "dataclass with order=True and frozen=True; namedtuple",
+    "relatedChapterId": "ch7",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-17",
+    "group": "Object-oriented Python",
+    "text": "A generator using yield from; an iterator class with __iter__ and __next__",
+    "relatedChapterId": "ch7",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-18",
+    "group": "Object-oriented Python",
+    "text": "MinStack, Trie, UnionFind, LRUCache (OrderedDict and linked list), TimeMap, RandomizedSet",
+    "relatedChapterId": "ch7",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-19",
+    "group": "Habits",
+    "text": "Read input with sys.stdin and print with a single join",
+    "relatedChapterId": "ch8",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-20",
+    "group": "Habits",
+    "text": "State the time and space complexity of every built-in call you use",
+    "relatedChapterId": "ch9",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
+    "id": "chk-21",
+    "group": "Habits",
+    "text": "Trace a small test case by hand, then test edge cases, before saying \"done\"",
+    "relatedChapterId": "ch8",
+    "sourceRef": { "chapterNumber": 11, "chapterTitle": "Mastery Checklist, Quiz and Problem Map", "sectionId": "ch11-1", "sectionTitle": "11.1 Write-from-memory checklist", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  }
+]

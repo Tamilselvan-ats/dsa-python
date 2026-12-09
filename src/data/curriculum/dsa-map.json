@@ -1,0 +1,242 @@
+[
+  {
+    "id": "map-01",
+    "foundation": "Aliasing, copying, slicing",
+    "chapterId": "ch1",
+    "problems": ["Subsets", "Permutations", "Rotate Image", "Spiral Matrix", "Set Matrix Zeroes"],
+    "linkedExerciseIds": ["ex-subsets", "ex-rotate-image", "ex-copy-grid"],
+    "recommendedIdiom": "Snapshot backtracking paths with path[:], copy 2D grids with [row[:] for row in grid], and pass index bounds instead of slicing.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-02",
+    "foundation": "Integers and bits",
+    "chapterId": "ch2",
+    "problems": ["Reverse Integer", "Single Number", "Number of 1 Bits", "Counting Bits", "Power of Two", "String to Integer (atoi)"],
+    "linkedExerciseIds": ["ex-reverse-integer", "ex-single-number", "ex-counting-bits"],
+    "recommendedIdiom": "Explicitly check 32-bit bounds (2**31 - 1, -2**31), use XOR to cancel duplicates, and x & (x - 1) to clear the lowest set bit.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-03",
+    "foundation": "Strings",
+    "chapterId": "ch3",
+    "problems": ["Valid Anagram", "Valid Palindrome", "Longest Common Prefix", "Reverse Words in a String", "Longest Substring Without Repeating Characters"],
+    "linkedExerciseIds": ["ex-valid-anagram", "ex-valid-palindrome", "ex-longest-substring", "ex-reverse-words"],
+    "recommendedIdiom": "Collect fragments in a list and join once with ''.join(parts); use ord(c) - ord('a') for lowercase arrays; two pointers for O(1) extra space.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-04",
+    "foundation": "Sorting and keys",
+    "chapterId": "ch4",
+    "problems": ["Merge Intervals", "Largest Number", "Sort Characters By Frequency", "Meeting Rooms", "Insert Interval"],
+    "linkedExerciseIds": ["ex-merge-intervals", "ex-largest-number", "ex-basic-sorting"],
+    "recommendedIdiom": "intervals.sort(key=lambda iv: iv[0]), negate numeric fields for descending (-cnt[ch], ch), and use cmp_to_key for pairwise rules.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-05",
+    "foundation": "dict and set",
+    "chapterId": "ch6",
+    "problems": ["Two Sum", "Contains Duplicate", "Longest Consecutive Sequence", "Group Anagrams", "Subarray Sum Equals K"],
+    "linkedExerciseIds": ["ex-two-sum", "ex-group-anagrams", "ex-longest-consecutive", "ex-dict-lookup"],
+    "recommendedIdiom": "Store seen[x] = i for O(1) complement lookups, set(nums) for sequence start detection, and defaultdict(list) for grouping.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-06",
+    "foundation": "Counter",
+    "chapterId": "ch6",
+    "problems": ["Top K Frequent Elements", "Ransom Note", "Find All Anagrams in a String", "Minimum Window Substring"],
+    "linkedExerciseIds": ["ex-top-k-frequent", "ex-freq-count"],
+    "recommendedIdiom": "Counter(nums).most_common(k) and not (Counter(note) - Counter(mag)); maintain incremental counts in sliding windows.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-07",
+    "foundation": "deque and BFS",
+    "chapterId": "ch6",
+    "problems": ["Number of Islands", "Rotting Oranges", "Binary Tree Level Order Traversal", "Shortest Path in Binary Matrix", "Sliding Window Maximum"],
+    "linkedExerciseIds": ["ex-number-of-islands", "ex-rotting-oranges", "ex-sliding-window-max"],
+    "recommendedIdiom": "Use collections.deque with popleft(), mark grid cells visited WHEN PUSHING, and keep decreasing indices in a monotonic deque.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-08",
+    "foundation": "heapq",
+    "chapterId": "ch6",
+    "problems": ["Kth Largest Element in an Array", "Merge k Sorted Lists", "Find Median from Data Stream", "K Closest Points to Origin", "Task Scheduler", "Network Delay Time"],
+    "linkedExerciseIds": ["ex-kth-largest", "ex-network-delay", "ex-median-finder"],
+    "recommendedIdiom": "Min-heap of size k for kth largest, negated values for max-heap, itertools.count() tie-breakers, and lazy deletion in Dijkstra.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-09",
+    "foundation": "bisect and binary search",
+    "chapterId": "ch6",
+    "problems": ["Binary Search", "Search Insert Position", "Find First and Last Position", "Koko Eating Bananas", "Time Based Key-Value Store"],
+    "linkedExerciseIds": ["ex-binary-search", "ex-koko-bananas"],
+    "recommendedIdiom": "bisect_left / bisect_right on sorted lists, and first_true(lo, hi, ok) template for binary search on the answer.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-10",
+    "foundation": "Recursion and memoization",
+    "chapterId": "ch5",
+    "problems": ["Climbing Stairs", "House Robber", "Coin Change", "Unique Paths", "Longest Increasing Subsequence"],
+    "linkedExerciseIds": ["ex-climbing-stairs", "ex-house-robber"],
+    "recommendedIdiom": "State subproblem, recurrence, and base case; use local @cache helper inside the solution and know the bottom-up conversion.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-11",
+    "foundation": "Backtracking",
+    "chapterId": "ch5",
+    "problems": ["Subsets", "Permutations", "Combination Sum", "Letter Combinations of a Phone Number", "Word Search", "N-Queens"],
+    "linkedExerciseIds": ["ex-combination-sum", "ex-subsets"],
+    "recommendedIdiom": "Choose -> explore -> un-choose (`path.pop()`), and always record `res.append(path[:])`.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-12",
+    "foundation": "Class-based design",
+    "chapterId": "ch7",
+    "problems": ["Min Stack", "Implement Trie", "LRU Cache", "Insert Delete GetRandom O(1)", "Implement Queue using Stacks"],
+    "linkedExerciseIds": ["ex-min-stack", "ex-implement-trie", "ex-lru-cache", "ex-randomized-set"],
+    "recommendedIdiom": "State the interface and complexities first, pair hash maps with doubly linked lists or parallel arrays, and use dummy sentinels.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-13",
+    "foundation": "Union-Find",
+    "chapterId": "ch7",
+    "problems": ["Number of Provinces", "Redundant Connection", "Number of Connected Components in an Undirected Graph"],
+    "linkedExerciseIds": ["ex-union-find"],
+    "recommendedIdiom": "Maintain parent and size arrays with path halving in find() and union by size.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-14",
+    "foundation": "Iterators and generators",
+    "chapterId": "ch7",
+    "problems": ["Flatten Nested List Iterator", "Binary Search Tree Iterator", "Peeking Iterator", "Zigzag Iterator"],
+    "linkedExerciseIds": ["ex-peeking-iterator"],
+    "recommendedIdiom": "Prototype lazily with yield / yield from, or maintain an explicit stack / lookahead buffer for next() and hasNext().",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  },
+  {
+    "id": "map-15",
+    "foundation": "Linked lists and trees",
+    "chapterId": "ch7",
+    "problems": ["Reverse Linked List", "Merge Two Sorted Lists", "Remove Nth Node From End of List", "Maximum Depth of Binary Tree", "Validate Binary Search Tree"],
+    "linkedExerciseIds": ["ex-reverse-linked-list"],
+    "recommendedIdiom": "Use a dummy head ListNode() for clean edge cases, and build local level-order TreeNode helpers for testing.",
+    "sourceRef": {
+      "chapterNumber": 11,
+      "chapterTitle": "Mastery Checklist, Quiz and Problem Map",
+      "sectionId": "ch11-3",
+      "sectionTitle": "11.3 Foundation-to-problem map",
+      "pageNumber": null,
+      "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx"
+    }
+  }
+]
