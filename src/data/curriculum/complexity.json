@@ -162,6 +162,20 @@
     "sourceRef": { "chapterNumber": 9, "chapterTitle": "Complexity Reference for Python Built-ins", "sectionId": "ch9-2", "sectionTitle": "9.2 dict, set, Counter", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
   },
   {
+    "id": "cmp-defaultdict-ops",
+    "category": "Dictionaries",
+    "operation": "defaultdict(factory)[k], k in dd",
+    "timeComplexity": "O(1) average (+ factory() cost on miss)",
+    "spaceImplication": "O(1) per entry; reading missing key allocates an entry!",
+    "note": "dict subclass; d[missing] inserts factory() automatically",
+    "explanation": "`defaultdict(list)` or `defaultdict(int)` shares dict's O(1) average lookup, calling `factory()` on missing keys. Remember reading `d[missing]` mutates the dict!",
+    "exampleCode": "from collections import defaultdict\ng = defaultdict(list)\ng[1].append(2)\nprint(1 in g, g.get(99))",
+    "dsaScenario": "Group Anagrams (`defaultdict(list)`), Graph adjacency lists, TimeMap.",
+    "hiddenCostWarning": "Reading `d[missing]` inserts an entry and grows `len(d)`; use `k in d` or `d.get(k)` to test presence cleanly.",
+    "relatedPitfallIds": ["pitfall-16"],
+    "sourceRef": { "chapterNumber": 6, "chapterTitle": "Collections and the Standard Library", "sectionId": "ch6-5", "sectionTitle": "6.5 defaultdict: auto-initialized values", "pageNumber": null, "pageNote": "Page numbers unavailable in plain-text extract of Python_Foundations_for_DSA.docx" }
+  },
+  {
     "id": "cmp-dict-values",
     "category": "Dictionaries",
     "operation": "x in d.values()",
